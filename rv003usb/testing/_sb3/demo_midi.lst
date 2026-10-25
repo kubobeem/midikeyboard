@@ -1,0 +1,2215 @@
+
+demo_midi.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .init:
+
+00000000 <InterruptVector>:
+	void InterruptVector()         __attribute__((naked)) __attribute((section(".init"))) __attribute((weak,alias("InterruptVectorDefault"))) __attribute((naked));
+	void InterruptVectorDefault()  __attribute__((naked)) __attribute((section(".init"))) __attribute((naked));
+	void InterruptVectorDefault( void )
+	{
+		#if !defined(FUNCONF_TINYVECTOR) || !FUNCONF_TINYVECTOR
+			asm volatile( DEFAULT_INTERRUPT_VECTOR_CONTENTS );
+   0:	1780006f          	j	178 <handle_reset>
+   4:	00000000          	.word	0x00000000
+   8:	00000234          	.word	0x00000234
+   c:	000001e8          	.word	0x000001e8
+	...
+  30:	000001e8          	.word	0x000001e8
+  34:	00000000          	.word	0x00000000
+  38:	000001e8          	.word	0x000001e8
+  3c:	00000000          	.word	0x00000000
+  40:	000001e8          	.word	0x000001e8
+  44:	000001e8          	.word	0x000001e8
+  48:	000001e8          	.word	0x000001e8
+  4c:	000001e8          	.word	0x000001e8
+  50:	00000674          	.word	0x00000674
+  54:	000001e8          	.word	0x000001e8
+  58:	000001e8          	.word	0x000001e8
+  5c:	000001e8          	.word	0x000001e8
+  60:	000001e8          	.word	0x000001e8
+  64:	000001e8          	.word	0x000001e8
+  68:	000001e8          	.word	0x000001e8
+  6c:	000001e8          	.word	0x000001e8
+  70:	000001e8          	.word	0x000001e8
+  74:	000001e8          	.word	0x000001e8
+  78:	000001e8          	.word	0x000001e8
+  7c:	000001e8          	.word	0x000001e8
+  80:	000001e8          	.word	0x000001e8
+  84:	000001e8          	.word	0x000001e8
+  88:	000001e8          	.word	0x000001e8
+  8c:	000001e8          	.word	0x000001e8
+  90:	000001e8          	.word	0x000001e8
+  94:	000001e8          	.word	0x000001e8
+  98:	000001e8          	.word	0x000001e8
+  9c:	0000                	unimp
+	...
+
+Disassembly of section .text:
+
+000000a0 <PrintHex>:
+	while( (*DMDATA0) & 0x80 );
+  a0:	e00007b7          	lui	a5,0xe0000
+  a4:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+  a8:	4398                	lw	a4,0(a5)
+  aa:	08077713          	andi	a4,a4,128
+  ae:	ff6d                	bnez	a4,a8 <PrintHex+0x8>
+	*DMDATA0 = 0x78302088; //" 0x"
+  b0:	78302737          	lui	a4,0x78302
+  b4:	08870713          	addi	a4,a4,136 # 78302088 <_eusrstack+0x58301888>
+		while( (*DMDATA0) & 0x80 );
+  b8:	e00006b7          	lui	a3,0xe0000
+	*DMDATA0 = 0x78302088; //" 0x"
+  bc:	c398                	sw	a4,0(a5)
+		while( (*DMDATA0) & 0x80 );
+  be:	0f468693          	addi	a3,a3,244 # e00000f4 <_eusrstack+0xbffff8f4>
+	for( shift = 28; shift >= 0; shift -= 4 )
+  c2:	4771                	li	a4,28
+		s += ( s < 10 ) ? '0' : ('a' - 10);
+  c4:	45a5                	li	a1,9
+	for( shift = 28; shift >= 0; shift -= 4 )
+  c6:	5671                	li	a2,-4
+		while( (*DMDATA0) & 0x80 );
+  c8:	429c                	lw	a5,0(a3)
+  ca:	0807f793          	andi	a5,a5,128
+  ce:	ffed                	bnez	a5,c8 <PrintHex+0x28>
+		int s = (n>>shift) & 0xf;
+  d0:	00e55333          	srl	t1,a0,a4
+  d4:	00f37313          	andi	t1,t1,15
+		s += ( s < 10 ) ? '0' : ('a' - 10);
+  d8:	0065b7b3          	sltu	a5,a1,t1
+  dc:	40f007b3          	neg	a5,a5
+  e0:	0277f793          	andi	a5,a5,39
+  e4:	03078793          	addi	a5,a5,48
+  e8:	979a                	add	a5,a5,t1
+		*DMDATA0 = 0x85 | (s<<8); //" 0x"
+  ea:	07a2                	slli	a5,a5,0x8
+  ec:	0857e793          	ori	a5,a5,133
+  f0:	c29c                	sw	a5,0(a3)
+	for( shift = 28; shift >= 0; shift -= 4 )
+  f2:	1771                	addi	a4,a4,-4
+  f4:	fcc71ae3          	bne	a4,a2,c8 <PrintHex+0x28>
+}
+  f8:	8082                	ret
+
+000000fa <midi_receive>:
+// midi data from host -> device (OUT)
+void midi_receive(uint8_t * msg)
+{
+	static uint8_t note;
+
+	if (msg[1] == 0x90 && msg[3] !=0) { // Note-on, velocity nonzero
+  fa:	00154703          	lbu	a4,1(a0)
+  fe:	09000613          	li	a2,144
+		note = msg[2];
+ 102:	00254783          	lbu	a5,2(a0)
+	if (msg[1] == 0x90 && msg[3] !=0) { // Note-on, velocity nonzero
+ 106:	04c71063          	bne	a4,a2,146 <midi_receive+0x4c>
+ 10a:	00354603          	lbu	a2,3(a0)
+ 10e:	ce05                	beqz	a2,146 <midi_receive+0x4c>
+		tim2_set_period( noteLookup[ note ] );
+ 110:	6705                	lui	a4,0x1
+ 112:	b7c70713          	addi	a4,a4,-1156 # b7c <noteLookup>
+		note = msg[2];
+ 116:	c0f18323          	sb	a5,-1018(gp) # 20000002 <note.0>
+		tim2_set_period( noteLookup[ note ] );
+ 11a:	0786                	slli	a5,a5,0x1
+ 11c:	97ba                	add	a5,a5,a4
+ 11e:	0007d703          	lhu	a4,0(a5)
+	if (period) {
+ 122:	400007b7          	lui	a5,0x40000
+ 126:	cb11                	beqz	a4,13a <midi_receive+0x40>
+		TIM2->ATRLR = period;
+ 128:	02e79623          	sh	a4,44(a5) # 4000002c <_eusrstack+0x1ffff82c>
+		TIM2->CTLR1 |= TIM_CEN;
+ 12c:	0007d703          	lhu	a4,0(a5)
+ 130:	00176713          	ori	a4,a4,1
+		TIM2->CTLR1 &= ~TIM_CEN;
+ 134:	00e79023          	sh	a4,0(a5)
+ 138:	8082                	ret
+ 13a:	0007d703          	lhu	a4,0(a5)
+ 13e:	66c1                	lui	a3,0x10
+ 140:	16f9                	addi	a3,a3,-2 # fffe <rv003usb.c.46a51938+0xd11f>
+ 142:	8f75                	and	a4,a4,a3
+ 144:	bfc5                	j	134 <midi_receive+0x3a>
+	}
+
+	// Note-off or note-on with zero velocity
+	else if (msg[2] == note && (msg[1]==0x80 || (msg[1]==0x90 && msg[3]==0)) ) {
+ 146:	c061c683          	lbu	a3,-1018(gp) # 20000002 <note.0>
+ 14a:	02f69663          	bne	a3,a5,176 <midi_receive+0x7c>
+ 14e:	08000793          	li	a5,128
+ 152:	00f70963          	beq	a4,a5,164 <midi_receive+0x6a>
+ 156:	09000793          	li	a5,144
+ 15a:	00f71e63          	bne	a4,a5,176 <midi_receive+0x7c>
+ 15e:	00354783          	lbu	a5,3(a0)
+ 162:	eb91                	bnez	a5,176 <midi_receive+0x7c>
+		TIM2->CTLR1 &= ~TIM_CEN;
+ 164:	400006b7          	lui	a3,0x40000
+ 168:	0006d783          	lhu	a5,0(a3) # 40000000 <_eusrstack+0x1ffff800>
+ 16c:	6741                	lui	a4,0x10
+ 16e:	1779                	addi	a4,a4,-2 # fffe <rv003usb.c.46a51938+0xd11f>
+ 170:	8ff9                	and	a5,a5,a4
+ 172:	00f69023          	sh	a5,0(a3)
+		tim2_set_period(0);
+	}
+}
+ 176:	8082                	ret
+
+00000178 <handle_reset>:
+
+#if defined( CH32V003 ) || defined( CH32X03x ) || defined(CH32V00x)
+
+void handle_reset( void )
+{
+	asm volatile( "\n\
+ 178:	20000197          	auipc	gp,0x20000
+ 17c:	28418193          	addi	gp,gp,644 # 200003fc <__global_pointer$>
+ 180:	40418113          	addi	sp,gp,1028 # 20000800 <_eusrstack>
+ 184:	6509                	lui	a0,0x2
+ 186:	88050513          	addi	a0,a0,-1920 # 1880 <ch32fun.c.dac715e4+0x396>
+ 18a:	30051073          	csrw	mstatus,a0
+ 18e:	468d                	li	a3,3
+ 190:	00000517          	auipc	a0,0x0
+ 194:	e7050513          	addi	a0,a0,-400 # 0 <InterruptVector>
+ 198:	8d55                	or	a0,a0,a3
+ 19a:	30551073          	csrw	mtvec,a0
+	csrw mtvec, a0\n" 
+	: : : "a0", "a3", "memory");
+
+	// Careful: Use registers to prevent overwriting of self-data.
+	// This clears out BSS.
+asm volatile(
+ 19e:	c0418513          	addi	a0,gp,-1020 # 20000000 <eventhead>
+ 1a2:	e9018593          	addi	a1,gp,-368 # 2000028c <_ebss>
+ 1a6:	4601                	li	a2,0
+ 1a8:	00b55663          	bge	a0,a1,1b4 <handle_reset+0x3c>
+ 1ac:	c110                	sw	a2,0(a0)
+ 1ae:	0511                	addi	a0,a0,4
+ 1b0:	feb54ee3          	blt	a0,a1,1ac <handle_reset+0x34>
+ 1b4:	00001517          	auipc	a0,0x1
+ 1b8:	ac850513          	addi	a0,a0,-1336 # c7c <_data_lma>
+ 1bc:	c0418593          	addi	a1,gp,-1020 # 20000000 <eventhead>
+ 1c0:	c0418613          	addi	a2,gp,-1020 # 20000000 <eventhead>
+ 1c4:	00c58863          	beq	a1,a2,1d4 <handle_reset+0x5c>
+ 1c8:	4114                	lw	a3,0(a0)
+ 1ca:	c194                	sw	a3,0(a1)
+ 1cc:	0511                	addi	a0,a0,4
+ 1ce:	0591                	addi	a1,a1,4
+ 1d0:	fec59ae3          	bne	a1,a2,1c4 <handle_reset+0x4c>
+: : : "a0", "a1", "a2", "a3", "memory"
+#endif
+);
+
+#if defined( FUNCONF_SYSTICK_USE_HCLK ) && FUNCONF_SYSTICK_USE_HCLK
+	SysTick->CTLR = 5;
+ 1d4:	e000f7b7          	lui	a5,0xe000f
+ 1d8:	4715                	li	a4,5
+ 1da:	c398                	sw	a4,0(a5)
+#else
+	SysTick->CTLR = 1;
+#endif
+
+	// set mepc to be main as the root app.
+asm volatile(
+ 1dc:	2b200793          	li	a5,690
+ 1e0:	34179073          	csrw	mepc,a5
+ 1e4:	30200073          	mret
+
+000001e8 <ADC1_2_IRQHandler>:
+
+// Return the Machine Exception Program Register (MEPC)
+static inline uint32_t __get_MEPC(void)
+{
+	uint32_t result;
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mepc" : "=r"(result));
+ 1e8:	34102573          	csrr	a0,mepc
+	PrintHex( __get_MEPC() ); // "addr2line -e debugprintfdemo.elf 0x000007e6" ---> debugprintfdemo.c:45
+ 1ec:	3d55                	jal	a0 <PrintHex>
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0, mstatus": "=r"(result) );
+ 1ee:	30002573          	csrr	a0,mstatus
+	PrintHex( __get_MSTATUS() );
+ 1f2:	357d                	jal	a0 <PrintHex>
+
+// Return the Machine Trap Value Register (MTVAL)
+static inline uint32_t __get_MTVAL(void)
+{
+	uint32_t result;
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mtval" : "=r" (result) );
+ 1f4:	34302573          	csrr	a0,mtval
+	PrintHex( __get_MTVAL() );
+ 1f8:	3565                	jal	a0 <PrintHex>
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mcause": "=r"(result));
+ 1fa:	34202573          	csrr	a0,mcause
+	PrintHex( __get_MCAUSE() );
+ 1fe:	354d                	jal	a0 <PrintHex>
+	while( (*DMDATA0) & 0x80 );
+ 200:	e00007b7          	lui	a5,0xe0000
+ 204:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 208:	4398                	lw	a4,0(a5)
+ 20a:	08077713          	andi	a4,a4,128
+ 20e:	ff6d                	bnez	a4,208 <ADC1_2_IRQHandler+0x20>
+	*DMDATA0 = 0x0a85;
+ 210:	6705                	lui	a4,0x1
+ 212:	a8570713          	addi	a4,a4,-1403 # a85 <string2+0x1d>
+ 216:	c398                	sw	a4,0(a5)
+	while( (*DMDATA0) & 0x80 );
+ 218:	e00007b7          	lui	a5,0xe0000
+ 21c:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 220:	4398                	lw	a4,0(a5)
+ 222:	08077713          	andi	a4,a4,128
+ 226:	ff6d                	bnez	a4,220 <ADC1_2_IRQHandler+0x38>
+	*DMDATA0 = 0xaaaaaa83;
+ 228:	aaaab737          	lui	a4,0xaaaab
+ 22c:	a8370713          	addi	a4,a4,-1405 # aaaaaa83 <_eusrstack+0x8aaaa283>
+ 230:	c398                	sw	a4,0(a5)
+	asm volatile( "1: j 1b" );
+ 232:	a001                	j	232 <ADC1_2_IRQHandler+0x4a>
+
+00000234 <NMI_Handler>:
+	RCC->INTR |= RCC_CSSC;	// clear the clock security int flag
+ 234:	40021737          	lui	a4,0x40021
+ 238:	471c                	lw	a5,8(a4)
+ 23a:	008006b7          	lui	a3,0x800
+ 23e:	8fd5                	or	a5,a5,a3
+ 240:	c71c                	sw	a5,8(a4)
+
+00000242 <memcpy>:
+	for (; n; n--) *d++ = *s++;
+ 242:	4781                	li	a5,0
+ 244:	00f61363          	bne	a2,a5,24a <memcpy+0x8>
+}
+ 248:	8082                	ret
+	for (; n; n--) *d++ = *s++;
+ 24a:	00f58733          	add	a4,a1,a5
+ 24e:	00074683          	lbu	a3,0(a4) # 40021000 <_eusrstack+0x20020800>
+ 252:	00f50733          	add	a4,a0,a5
+ 256:	0785                	addi	a5,a5,1
+ 258:	00d70023          	sb	a3,0(a4)
+ 25c:	b7e5                	j	244 <memcpy+0x2>
+
+0000025e <SystemInit>:
+//#define BASE_CTLR	(((FUNCONF_HSITRIM) << 3) | HSEBYP | RCC_CSS)	// disable HSI in HSE modes
+
+	// Flash latency settings.
+#if defined(CH32V003)
+	#if FUNCONF_SYSTEM_CORE_CLOCK > 25000000
+		FLASH->ACTLR = FLASH_ACTLR_LATENCY_1;               // +1 Cycle Latency
+ 25e:	400227b7          	lui	a5,0x40022
+ 262:	4705                	li	a4,1
+ 264:	c398                	sw	a4,0(a5)
+#elif defined(FUNCONF_USE_HSI) && FUNCONF_USE_HSI
+	#if defined(CH32V30x) || defined(CH32V20x) || defined(CH32L103) || defined(CH32V10x)
+		EXTEN->EXTEN_CTR |= EXTEN_PLL_HSI_PRE;
+	#endif
+	#if defined(FUNCONF_USE_PLL) && FUNCONF_USE_PLL
+		RCC->CFGR0 = BASE_CFGR0;
+ 266:	400217b7          	lui	a5,0x40021
+		RCC->CTLR  = BASE_CTLR | RCC_HSION | RCC_PLLON; 			// Use HSI, enable PLL.
+ 26a:	01080737          	lui	a4,0x1080
+		RCC->CFGR0 = BASE_CFGR0;
+ 26e:	0007a223          	sw	zero,4(a5) # 40021004 <_eusrstack+0x20020804>
+		RCC->CTLR  = BASE_CTLR | RCC_HSION | RCC_PLLON; 			// Use HSI, enable PLL.
+ 272:	08170713          	addi	a4,a4,129 # 1080081 <rv003usb.c.46a51938+0x107d1a2>
+ 276:	c398                	sw	a4,0(a5)
+		FLASH->ACTLR = FLASH_ACTLR_LATENCY_0;
+	#endif
+#endif
+
+#ifndef CH5xx
+	RCC->INTR  = 0x009F0000;                               // Clear PLL, CSSC, HSE, HSI and LSI ready flags.
+ 278:	009f0737          	lui	a4,0x9f0
+ 27c:	c798                	sw	a4,8(a5)
+#endif
+
+#if defined(FUNCONF_USE_PLL) && FUNCONF_USE_PLL && !defined(CH5xx)
+	while((RCC->CTLR & RCC_PLLRDY) == 0) {};                       	// Wait till PLL is ready
+ 27e:	4398                	lw	a4,0(a5)
+ 280:	00671693          	slli	a3,a4,0x6
+ 284:	fe06dde3          	bgez	a3,27e <SystemInit+0x20>
+	#if defined(CH32H41x)
+		RCC->PLLCFGR |= RCC_SYSPLL_GATE;
+	#endif
+	uint32_t tmp32 = RCC->CFGR0 & ~(0x03);							// clr the SW
+ 288:	43d8                	lw	a4,4(a5)
+	RCC->CFGR0 = tmp32 | RCC_SW_PLL;                       			// Select PLL as system clock source
+	while ((RCC->CFGR0 & (uint32_t)RCC_SWS) != (uint32_t)0x08); 	// Wait till PLL is used as system clock source
+ 28a:	400216b7          	lui	a3,0x40021
+	uint32_t tmp32 = RCC->CFGR0 & ~(0x03);							// clr the SW
+ 28e:	9b71                	andi	a4,a4,-4
+	RCC->CFGR0 = tmp32 | RCC_SW_PLL;                       			// Select PLL as system clock source
+ 290:	00276713          	ori	a4,a4,2
+ 294:	c3d8                	sw	a4,4(a5)
+	while ((RCC->CFGR0 & (uint32_t)RCC_SWS) != (uint32_t)0x08); 	// Wait till PLL is used as system clock source
+ 296:	4721                	li	a4,8
+ 298:	42dc                	lw	a5,4(a3)
+ 29a:	8bb1                	andi	a5,a5,12
+ 29c:	fee79ee3          	bne	a5,a4,298 <SystemInit+0x3a>
+	*DMDATA1 = 0x00;
+ 2a0:	e00007b7          	lui	a5,0xe0000
+ 2a4:	0e07ac23          	sw	zero,248(a5) # e00000f8 <_eusrstack+0xbffff8f8>
+	*DMDATA0 = 0x80;
+ 2a8:	08000713          	li	a4,128
+ 2ac:	0ee7aa23          	sw	a4,244(a5)
+	SetupDebugPrintf();
+#endif
+#if defined(FUNCONF_SUPPORT_CONSTRUCTORS) && FUNCONF_SUPPORT_CONSTRUCTORS
+	CallConstructors();
+#endif
+}
+ 2b0:	8082                	ret
+
+000002b2 <main>:
+
+int main()
+{
+ 2b2:	1131                	addi	sp,sp,-20
+ 2b4:	c426                	sw	s1,8(sp)
+ 2b6:	c806                	sw	ra,16(sp)
+ 2b8:	c622                	sw	s0,12(sp)
+	SystemInit();
+ 2ba:	3755                	jal	25e <SystemInit>
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOC;
+ 2bc:	40021737          	lui	a4,0x40021
+ 2c0:	4f1c                	lw	a5,24(a4)
+	GPIOC->CFGLR &= ~(0xf<<(4*2) | 0xf<<(4*3) | 0xf<<(4*4) | 0xf<<(4*5));
+ 2c2:	ff000637          	lui	a2,0xff000
+ 2c6:	0ff60613          	addi	a2,a2,255 # ff0000ff <_eusrstack+0xdefff8ff>
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOC;
+ 2ca:	0107e793          	ori	a5,a5,16
+ 2ce:	cf1c                	sw	a5,24(a4)
+	GPIOC->CFGLR &= ~(0xf<<(4*2) | 0xf<<(4*3) | 0xf<<(4*4) | 0xf<<(4*5));
+ 2d0:	400117b7          	lui	a5,0x40011
+ 2d4:	4394                	lw	a3,0(a5)
+ 2d6:	8ef1                	and	a3,a3,a2
+ 2d8:	c394                	sw	a3,0(a5)
+	GPIOC->CFGLR |= (GPIO_Speed_In | GPIO_CNF_IN_PUPD) << (4*2) |
+ 2da:	4394                	lw	a3,0(a5)
+ 2dc:	00889637          	lui	a2,0x889
+ 2e0:	80060613          	addi	a2,a2,-2048 # 888800 <rv003usb.c.46a51938+0x885921>
+ 2e4:	8ed1                	or	a3,a3,a2
+ 2e6:	c394                	sw	a3,0(a5)
+	GPIOC->BSHR = GPIO_BSHR_BS2 |
+ 2e8:	03c00693          	li	a3,60
+ 2ec:	cb94                	sw	a3,16(a5)
+	RCC->APB1PCENR |= RCC_APB1Periph_TIM2;
+ 2ee:	4f54                	lw	a3,28(a4)
+	TIM2->PSC = 0x0008;
+ 2f0:	4621                	li	a2,8
+	RCC->APB1PCENR |= RCC_APB1Periph_TIM2;
+ 2f2:	0016e693          	ori	a3,a3,1
+ 2f6:	cf54                	sw	a3,28(a4)
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOC;
+ 2f8:	4f14                	lw	a3,24(a4)
+ 2fa:	0106e693          	ori	a3,a3,16
+ 2fe:	cf14                	sw	a3,24(a4)
+	GPIOC->CFGLR &= ~(0xf<<(4*0));
+ 300:	4394                	lw	a3,0(a5)
+ 302:	9ac1                	andi	a3,a3,-16
+ 304:	c394                	sw	a3,0(a5)
+	GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_PP_AF)<<(4*0);
+ 306:	4394                	lw	a3,0(a5)
+ 308:	0096e693          	ori	a3,a3,9
+ 30c:	c394                	sw	a3,0(a5)
+	GPIOC->CFGLR &= ~(0xf<<(4*1));
+ 30e:	4394                	lw	a3,0(a5)
+ 310:	f0f6f693          	andi	a3,a3,-241
+ 314:	c394                	sw	a3,0(a5)
+	GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_PP_AF)<<(4*1);
+ 316:	4394                	lw	a3,0(a5)
+ 318:	0906e693          	ori	a3,a3,144
+ 31c:	c394                	sw	a3,0(a5)
+	RCC->APB2PCENR |= RCC_APB2Periph_AFIO;
+ 31e:	4f1c                	lw	a5,24(a4)
+	AFIO->PCFR1 |= AFIO_PCFR1_TIM2_REMAP_PARTIALREMAP2;
+ 320:	400106b7          	lui	a3,0x40010
+	RCC->APB2PCENR |= RCC_APB2Periph_AFIO;
+ 324:	0017e793          	ori	a5,a5,1
+ 328:	cf1c                	sw	a5,24(a4)
+	AFIO->PCFR1 |= AFIO_PCFR1_TIM2_REMAP_PARTIALREMAP2;
+ 32a:	42dc                	lw	a5,4(a3)
+ 32c:	2007e793          	ori	a5,a5,512
+ 330:	c2dc                	sw	a5,4(a3)
+	TIM2->PSC = 0x0008;
+ 332:	400007b7          	lui	a5,0x40000
+ 336:	02c79423          	sh	a2,40(a5) # 40000028 <_eusrstack+0x1ffff828>
+	TIM2->CTLR1 |= TIM_ARPE;
+ 33a:	0007d603          	lhu	a2,0(a5)
+ 33e:	08066613          	ori	a2,a2,128
+ 342:	00c79023          	sh	a2,0(a5)
+	TIM2->CHCTLR1 |= TIM_OC1M_1 | TIM_OC1M_0 | TIM_OC1PE; 
+ 346:	0187d603          	lhu	a2,24(a5)
+ 34a:	03866613          	ori	a2,a2,56
+ 34e:	00c79c23          	sh	a2,24(a5)
+	TIM2->CHCTLR2 |= TIM_OC3M_1 | TIM_OC3M_0 | TIM_OC3PE; 
+ 352:	01c7d603          	lhu	a2,28(a5)
+ 356:	03866613          	ori	a2,a2,56
+ 35a:	00c79e23          	sh	a2,28(a5)
+	TIM2->CCER |= TIM_CC1E | TIM_CC3E | TIM_CC1P;
+ 35e:	0207d603          	lhu	a2,32(a5)
+ 362:	10366613          	ori	a2,a2,259
+ 366:	02c79023          	sh	a2,32(a5)
+	TIM2->CH1CVR = 0;
+ 36a:	0207aa23          	sw	zero,52(a5)
+	TIM2->CH3CVR = 0;
+ 36e:	0207ae23          	sw	zero,60(a5)
+#define LOCAL_CONCAT(A, B) A##B
+#define LOCAL_EXP(A, B) LOCAL_CONCAT(A,B)
+
+void usb_setup()
+{
+	rv003usb_internal_data.se0_windup = 0;
+ 372:	e201a023          	sw	zero,-480(gp) # 2000021c <rv003usb_internal_data+0x18>
+
+	// Enable GPIOs, TIMERs
+	RCC->APB2PCENR |= LOCAL_EXP( RCC_APB2Periph_GPIO, USB_PORT ) | RCC_APB2Periph_AFIO;
+ 376:	4f1c                	lw	a5,24(a4)
+	}
+#endif
+
+	// GPIO Setup
+	LOCAL_EXP( GPIO, USB_PORT )->CFGLR = 
+		( LOCAL_EXP( GPIO, USB_PORT )->CFGLR & 
+ 378:	ff001637          	lui	a2,0xff001
+ 37c:	167d                	addi	a2,a2,-1 # ff000fff <_eusrstack+0xdf0007ff>
+	RCC->APB2PCENR |= LOCAL_EXP( RCC_APB2Periph_GPIO, USB_PORT ) | RCC_APB2Periph_AFIO;
+ 37e:	0217e793          	ori	a5,a5,33
+ 382:	cf1c                	sw	a5,24(a4)
+		( LOCAL_EXP( GPIO, USB_PORT )->CFGLR & 
+ 384:	400117b7          	lui	a5,0x40011
+ 388:	40078793          	addi	a5,a5,1024 # 40011400 <_eusrstack+0x20010c00>
+ 38c:	4398                	lw	a4,0(a5)
+ 38e:	8f71                	and	a4,a4,a2
+			) )) )
+		 |
+#ifdef USB_PIN_DPU
+		(GPIO_CFGLR_OUT_50Mhz_PP)<<(4*USB_PIN_DPU) |
+#endif
+		(GPIO_Speed_In | GPIO_CNF_IN_FLOATING)<<(4*USB_PIN_DP) | 
+ 390:	00344637          	lui	a2,0x344
+ 394:	8f51                	or	a4,a4,a2
+	LOCAL_EXP( GPIO, USB_PORT )->CFGLR = 
+ 396:	c398                	sw	a4,0(a5)
+		(GPIO_Speed_In | GPIO_CNF_IN_FLOATING)<<(4*USB_PIN_DM);
+
+	// Configure USB_PIN_DM (D-) as an interrupt on falling edge.
+	AFIO->EXTICR = LOCAL_EXP(GPIO_PortSourceGPIO,USB_PORT)<<(USB_PIN_DM*2); // Configure EXTI interrupt for USB_PIN_DM
+ 398:	30000713          	li	a4,768
+ 39c:	c698                	sw	a4,8(a3)
+	EXTI->INTENR = 1<<USB_PIN_DM; // Enable EXTI interrupt
+ 39e:	40068713          	addi	a4,a3,1024 # 40010400 <_eusrstack+0x2000fc00>
+ 3a2:	46c1                	li	a3,16
+ 3a4:	c314                	sw	a3,0(a4)
+	EXTI->FTENR = 1<<USB_PIN_DM;  // Enable falling edge trigger for USB_PIN_DM (D-)
+ 3a6:	c754                	sw	a3,12(a4)
+
+#ifdef USB_PIN_DPU
+	// This drives USB_PIN_DPU (D- Pull-Up) high, which will tell the host that we are going on-bus.
+	LOCAL_EXP(GPIO,USB_PORT)->BSHR = 1<<USB_PIN_DPU;
+ 3a8:	02000713          	li	a4,32
+ 3ac:	cb98                	sw	a4,16(a5)
+	NVIC->IENR[((uint32_t)(IRQn) >> 5)] = (1 << ((uint32_t)(IRQn) & 0x1F));
+ 3ae:	e000e7b7          	lui	a5,0xe000e
+ 3b2:	00100737          	lui	a4,0x100
+ 3b6:	10e7a023          	sw	a4,256(a5) # e000e100 <_eusrstack+0xc000d900>
+ 3ba:	c051c483          	lbu	s1,-1019(gp) # 20000001 <keystate.1>
+	uint8_t midi_msg[4] = {0x09, 0x90, 0x40, 0x7F}; // note on
+ 3be:	7f4097b7          	lui	a5,0x7f409
+ 3c2:	07a5                	addi	a5,a5,9 # 7f409009 <_eusrstack+0x5f408809>
+ 3c4:	c23e                	sw	a5,4(sp)
+	uint16_t input = GPIOC->INDR;
+ 3c6:	400117b7          	lui	a5,0x40011
+ 3ca:	4798                	lw	a4,8(a5)
+ 3cc:	4409                	li	s0,2
+		uint8_t mask = (1<<i);
+ 3ce:	4685                	li	a3,1
+		if ((input & mask) != (keystate & mask)) {
+ 3d0:	01071793          	slli	a5,a4,0x10
+		uint8_t mask = (1<<i);
+ 3d4:	008696b3          	sll	a3,a3,s0
+		if ((input & mask) != (keystate & mask)) {
+ 3d8:	83c1                	srli	a5,a5,0x10
+ 3da:	8ff5                	and	a5,a5,a3
+ 3dc:	8ee5                	and	a3,a3,s1
+ 3de:	04d78263          	beq	a5,a3,422 <main+0x170>
+				midi_msg[3] = 0x00; // note off
+ 3e2:	0017b793          	seqz	a5,a5
+			midi_msg[2] = 0x40+i;
+ 3e6:	04040613          	addi	a2,s0,64
+				midi_msg[3] = 0x00; // note off
+ 3ea:	40f007b3          	neg	a5,a5
+			midi_msg[2] = 0x40+i;
+ 3ee:	0ff67613          	zext.b	a2,a2
+				midi_msg[3] = 0x00; // note off
+ 3f2:	07f7f793          	andi	a5,a5,127
+			while (!midi_send_ready()) {};
+ 3f6:	e8418693          	addi	a3,gp,-380 # 20000280 <midi_in>
+ 3fa:	0006c583          	lbu	a1,0(a3)
+ 3fe:	fde5                	bnez	a1,3f6 <main+0x144>
+	memcpy( midi_in.buffer, msg, len );
+ 400:	00c10323          	sb	a2,6(sp)
+ 404:	4611                	li	a2,4
+ 406:	00c105b3          	add	a1,sp,a2
+ 40a:	00168513          	addi	a0,a3,1
+ 40e:	c03a                	sw	a4,0(sp)
+ 410:	00f103a3          	sb	a5,7(sp)
+ 414:	353d                	jal	242 <memcpy>
+	midi_in.len = len;
+ 416:	4702                	lw	a4,0(sp)
+ 418:	e8418693          	addi	a3,gp,-380 # 20000280 <midi_in>
+ 41c:	4611                	li	a2,4
+ 41e:	00c68023          	sb	a2,0(a3)
+	for (uint8_t i = 2; i <= 5; i++) {
+ 422:	0405                	addi	s0,s0,1
+ 424:	4799                	li	a5,6
+ 426:	faf414e3          	bne	s0,a5,3ce <main+0x11c>
+	keystate = input;
+ 42a:	0ff77493          	zext.b	s1,a4
+}
+ 42e:	bf41                	j	3be <main+0x10c>
+
+00000430 <usb_pid_handle_in>:
+extern uint32_t runwordpadready;
+extern uint8_t reset_timeout;
+#endif
+
+void usb_pid_handle_in( uint32_t addr, uint8_t * data, uint32_t endp, uint32_t unused, struct rv003usb_internal * ist )
+{
+ 430:	1131                	addi	sp,sp,-20
+ 432:	c622                	sw	s0,12(sp)
+ 434:	c426                	sw	s1,8(sp)
+ 436:	c806                	sw	ra,16(sp)
+	ist->current_endpoint = endp;
+	struct usb_endpoint * e = &ist->eps[endp];
+
+	int tosend = 0;
+	uint8_t * sendnow;
+	int sendtok = e->toggle_in?0b01001011:0b11000011;
+ 438:	00561793          	slli	a5,a2,0x5
+{
+ 43c:	84ba                	mv	s1,a4
+	ist->current_endpoint = endp;
+ 43e:	c310                	sw	a2,0(a4)
+	int sendtok = e->toggle_in?0b01001011:0b11000011;
+ 440:	973e                	add	a4,a4,a5
+ 442:	4f48                	lw	a0,28(a4)
+
+
+
+#if RV003USB_USE_REBOOT_FEATURE_REPORT
+	if( ist->reboot_armed == 2 )
+ 444:	44d4                	lw	a3,12(s1)
+ 446:	4709                	li	a4,2
+	int sendtok = e->toggle_in?0b01001011:0b11000011;
+ 448:	00153513          	seqz	a0,a0
+ 44c:	40a00533          	neg	a0,a0
+ 450:	07857513          	andi	a0,a0,120
+{
+ 454:	8432                	mv	s0,a2
+	int sendtok = e->toggle_in?0b01001011:0b11000011;
+ 456:	04b50513          	addi	a0,a0,75
+	if( ist->reboot_armed == 2 )
+ 45a:	04e69563          	bne	a3,a4,4a4 <usb_pid_handle_in+0x74>
+ 45e:	c23e                	sw	a5,4(sp)
+	{
+		usb_send_empty( sendtok );
+ 460:	c02a                	sw	a0,0(sp)
+ 462:	296d                	jal	91c <usb_send_empty>
+
+		// Initiate boot into bootloader
+		FLASH->BOOT_MODEKEYR = FLASH_KEY1;
+ 464:	456706b7          	lui	a3,0x45670
+ 468:	40022737          	lui	a4,0x40022
+ 46c:	12368693          	addi	a3,a3,291 # 45670123 <_eusrstack+0x2566f923>
+ 470:	d714                	sw	a3,40(a4)
+		FLASH->BOOT_MODEKEYR = FLASH_KEY2;
+ 472:	cdef96b7          	lui	a3,0xcdef9
+ 476:	9ab68693          	addi	a3,a3,-1621 # cdef89ab <_eusrstack+0xadef81ab>
+ 47a:	d714                	sw	a3,40(a4)
+		FLASH->STATR = 1<<14; // 1<<14 is zero, so, boot bootloader code. Unset for user code.
+ 47c:	6691                	lui	a3,0x4
+ 47e:	c754                	sw	a3,12(a4)
+		FLASH->CTLR = CR_LOCK_Set;
+ 480:	08000693          	li	a3,128
+ 484:	cb14                	sw	a3,16(a4)
+		RCC->RSTSCKR |= 0x1000000;
+ 486:	400216b7          	lui	a3,0x40021
+ 48a:	52d8                	lw	a4,36(a3)
+ 48c:	01000637          	lui	a2,0x1000
+		PFIC->SCTLR = 1<<31;
+ 490:	4792                	lw	a5,4(sp)
+		RCC->RSTSCKR |= 0x1000000;
+ 492:	8f51                	or	a4,a4,a2
+		PFIC->SCTLR = 1<<31;
+ 494:	4502                	lw	a0,0(sp)
+		RCC->RSTSCKR |= 0x1000000;
+ 496:	d2d8                	sw	a4,36(a3)
+		PFIC->SCTLR = 1<<31;
+ 498:	e000f737          	lui	a4,0xe000f
+ 49c:	800006b7          	lui	a3,0x80000
+ 4a0:	d0d72823          	sw	a3,-752(a4) # e000ed10 <_eusrstack+0xc000e510>
+	}
+#endif
+
+#if RV003USB_HANDLE_IN_REQUEST
+	if( e->custom || endp )
+ 4a4:	97a6                	add	a5,a5,s1
+ 4a6:	53dc                	lw	a5,36(a5)
+ 4a8:	e78d                	bnez	a5,4d2 <usb_pid_handle_in+0xa2>
+ 4aa:	c815                	beqz	s0,4de <usb_pid_handle_in+0xae>
+	}
+}
+
+void usb_handle_user_in_request( struct usb_endpoint * e, uint8_t * scratchpad, int endp, uint32_t sendtok, struct rv003usb_internal * ist )
+{
+	if (endp && midi_in.len) {
+ 4ac:	e8418413          	addi	s0,gp,-380 # 20000280 <midi_in>
+ 4b0:	00044783          	lbu	a5,0(s0)
+ 4b4:	c385                	beqz	a5,4d4 <usb_pid_handle_in+0xa4>
+		usb_send_data( midi_in.buffer, midi_in.len, 0, sendtok );
+ 4b6:	00044583          	lbu	a1,0(s0)
+ 4ba:	86aa                	mv	a3,a0
+ 4bc:	4601                	li	a2,0
+ 4be:	e8518513          	addi	a0,gp,-379 # 20000281 <midi_in+0x1>
+ 4c2:	21a5                	jal	92a <usb_send_data>
+		midi_in.len = 0;
+ 4c4:	00040023          	sb	zero,0(s0)
+	}
+	else
+	{
+		usb_send_data( sendnow, tosend, 0, sendtok );
+	}
+}
+ 4c8:	40c2                	lw	ra,16(sp)
+ 4ca:	4432                	lw	s0,12(sp)
+ 4cc:	44a2                	lw	s1,8(sp)
+ 4ce:	0151                	addi	sp,sp,20
+ 4d0:	8082                	ret
+	if (endp && midi_in.len) {
+ 4d2:	fc69                	bnez	s0,4ac <usb_pid_handle_in+0x7c>
+ 4d4:	4432                	lw	s0,12(sp)
+ 4d6:	40c2                	lw	ra,16(sp)
+ 4d8:	44a2                	lw	s1,8(sp)
+ 4da:	0151                	addi	sp,sp,20
+		usb_send_empty( sendtok );
+ 4dc:	a181                	j	91c <usb_send_empty>
+	int offset = (e->count)<<3;
+ 4de:	54dc                	lw	a5,44(s1)
+	tosend = (int)e->max_len - offset;
+ 4e0:	588c                	lw	a1,48(s1)
+	int offset = (e->count)<<3;
+ 4e2:	078e                	slli	a5,a5,0x3
+	tosend = (int)e->max_len - offset;
+ 4e4:	8d9d                	sub	a1,a1,a5
+	if( tosend <= 0 || !tsend )
+ 4e6:	feb057e3          	blez	a1,4d4 <usb_pid_handle_in+0xa4>
+	uint8_t * tsend = e->opaque;
+ 4ea:	5c98                	lw	a4,56(s1)
+	if( tosend <= 0 || !tsend )
+ 4ec:	d765                	beqz	a4,4d4 <usb_pid_handle_in+0xa4>
+	if( tosend > ENDPOINT0_SIZE ) tosend = ENDPOINT0_SIZE;
+ 4ee:	46a1                	li	a3,8
+ 4f0:	00b6d363          	bge	a3,a1,4f6 <usb_pid_handle_in+0xc6>
+ 4f4:	85b6                	mv	a1,a3
+}
+ 4f6:	4432                	lw	s0,12(sp)
+ 4f8:	40c2                	lw	ra,16(sp)
+ 4fa:	44a2                	lw	s1,8(sp)
+		usb_send_data( sendnow, tosend, 0, sendtok );
+ 4fc:	86aa                	mv	a3,a0
+ 4fe:	4601                	li	a2,0
+ 500:	00f70533          	add	a0,a4,a5
+}
+ 504:	0151                	addi	sp,sp,20
+		usb_send_data( sendnow, tosend, 0, sendtok );
+ 506:	a115                	j	92a <usb_send_data>
+
+00000508 <usb_pid_handle_data>:
+#if RV003USB_BOOTLOADER
+	// Detect first USB communication in order to reset the Bootloader Timeout
+	reset_timeout = 1;
+#endif
+	//Received data from host.
+	int epno = ist->current_endpoint;
+ 508:	4308                	lw	a0,0(a4)
+{
+ 50a:	1151                	addi	sp,sp,-12
+ 50c:	c222                	sw	s0,4(sp)
+
+	length -= 3;
+	uint8_t * data_in = __builtin_assume_aligned( data, 4 );
+
+	// Already received this packet.
+	if( e->toggle_out != which_data )
+ 50e:	00551793          	slli	a5,a0,0x5
+ 512:	97ba                	add	a5,a5,a4
+{
+ 514:	842e                	mv	s0,a1
+	if( e->toggle_out != which_data )
+ 516:	538c                	lw	a1,32(a5)
+{
+ 518:	c406                	sw	ra,8(sp)
+ 51a:	c026                	sw	s1,0(sp)
+	if( e->toggle_out != which_data )
+ 51c:	04c59e63          	bne	a1,a2,578 <usb_pid_handle_data+0x70>
+	{
+		goto just_ack;
+	}
+
+	e->toggle_out = !e->toggle_out;
+ 520:	0015b593          	seqz	a1,a1
+ 524:	d38c                	sw	a1,32(a5)
+	length -= 3;
+ 526:	ffd68493          	addi	s1,a3,-3 # 7ffffffd <_eusrstack+0x5ffff7fd>
+
+
+#if RV003USB_HANDLE_USER_DATA || RV003USB_USE_REBOOT_FEATURE_REPORT || RV003USB_USB_TERMINAL
+	if( epno || ( !ist->setup_request && length > 0 )  )
+ 52a:	e501                	bnez	a0,532 <usb_pid_handle_data+0x2a>
+ 52c:	471c                	lw	a5,8(a4)
+ 52e:	efb9                	bnez	a5,58c <usb_pid_handle_data+0x84>
+ 530:	c4a1                	beqz	s1,578 <usb_pid_handle_data+0x70>
+	{
+#if RV003USB_USE_REBOOT_FEATURE_REPORT
+		if( ist->reboot_armed )
+ 532:	475c                	lw	a5,12(a4)
+ 534:	cb8d                	beqz	a5,566 <usb_pid_handle_data+0x5e>
+		{
+			uint32_t * base = __builtin_assume_aligned( data_in, 4 );
+			if( epno == 0 && base[0] == 0xaa3412fd && (base[1] & 0x00ffffff) == 0x00ddccbb )
+ 536:	e515                	bnez	a0,562 <usb_pid_handle_data+0x5a>
+ 538:	4014                	lw	a3,0(s0)
+ 53a:	aa3417b7          	lui	a5,0xaa341
+ 53e:	2fd78793          	addi	a5,a5,765 # aa3412fd <_eusrstack+0x8a340afd>
+ 542:	02f69063          	bne	a3,a5,562 <usb_pid_handle_data+0x5a>
+ 546:	405c                	lw	a5,4(s0)
+ 548:	00ddd6b7          	lui	a3,0xddd
+ 54c:	cbb68693          	addi	a3,a3,-837 # ddccbb <rv003usb.c.46a51938+0xdd9ddc>
+ 550:	07a2                	slli	a5,a5,0x8
+ 552:	83a1                	srli	a5,a5,0x8
+ 554:	00d79763          	bne	a5,a3,562 <usb_pid_handle_data+0x5a>
+			{
+				e->count = 7;
+ 558:	479d                	li	a5,7
+ 55a:	d75c                	sw	a5,44(a4)
+				ist->reboot_armed = 2;
+ 55c:	4789                	li	a5,2
+
+		if( reqShl == (0x0921>>1) )
+		{
+			// Class request (Will be writing)  This is hid_send_feature_report
+#if RV003USB_USE_REBOOT_FEATURE_REPORT
+			if( wvi == 0x000003fd ) ist->reboot_armed = 1;
+ 55e:	c75c                	sw	a5,12(a4)
+ 560:	a821                	j	578 <usb_pid_handle_data+0x70>
+				ist->reboot_armed = 0;
+ 562:	00072623          	sw	zero,12(a4)
+	LogUEvent( SysTick->CNT, s->wRequestTypeLSBRequestMSB, s->lValueLSBIndexMSB, s->wLength );
+}
+
+void usb_handle_user_data( struct usb_endpoint * e, int current_endpoint, uint8_t * data, int len, struct rv003usb_internal * ist )
+{
+	if (len) midi_receive(data);
+ 566:	c889                	beqz	s1,578 <usb_pid_handle_data+0x70>
+ 568:	8522                	mv	a0,s0
+ 56a:	3e41                	jal	fa <midi_receive>
+	if (len==8) midi_receive(&data[4]);
+ 56c:	47a1                	li	a5,8
+ 56e:	00f49563          	bne	s1,a5,578 <usb_pid_handle_data+0x70>
+ 572:	00440513          	addi	a0,s0,4
+ 576:	3651                	jal	fa <midi_receive>
+	{
+		//Got the right data.  Acknowledge.
+		usb_send_data( 0, 0, 2, 0xD2 ); // Send ACK
+	}
+	return;
+}
+ 578:	4412                	lw	s0,4(sp)
+ 57a:	40a2                	lw	ra,8(sp)
+ 57c:	4482                	lw	s1,0(sp)
+		usb_send_data( 0, 0, 2, 0xD2 ); // Send ACK
+ 57e:	0d200693          	li	a3,210
+ 582:	4609                	li	a2,2
+ 584:	4581                	li	a1,0
+ 586:	4501                	li	a0,0
+}
+ 588:	0131                	addi	sp,sp,12
+		usb_send_data( 0, 0, 2, 0xD2 ); // Send ACK
+ 58a:	a645                	j	92a <usb_send_data>
+		uint32_t wvi = s->lValueLSBIndexMSB;
+ 58c:	00445683          	lhu	a3,4(s0)
+ 590:	00245783          	lhu	a5,2(s0)
+		uint32_t reqShl = s->wRequestTypeLSBRequestMSB >> 1;
+ 594:	00045303          	lhu	t1,0(s0)
+		uint32_t wvi = s->lValueLSBIndexMSB;
+ 598:	06c2                	slli	a3,a3,0x10
+		uint32_t wLength = s->wLength;
+ 59a:	00645583          	lhu	a1,6(s0)
+		uint32_t wvi = s->lValueLSBIndexMSB;
+ 59e:	8edd                	or	a3,a3,a5
+		e->count = 0;
+ 5a0:	02072623          	sw	zero,44(a4)
+		e->opaque = 0;
+ 5a4:	02072c23          	sw	zero,56(a4)
+		e->custom = 0;
+ 5a8:	02072223          	sw	zero,36(a4)
+		e->max_len = 0;
+ 5ac:	02072823          	sw	zero,48(a4)
+		ist->setup_request = 0;
+ 5b0:	00072423          	sw	zero,8(a4)
+		uint32_t reqShl = s->wRequestTypeLSBRequestMSB >> 1;
+ 5b4:	00135793          	srli	a5,t1,0x1
+		if( reqShl == (0x0921>>1) )
+ 5b8:	49000613          	li	a2,1168
+ 5bc:	00c79863          	bne	a5,a2,5cc <usb_pid_handle_data+0xc4>
+			if( wvi == 0x000003fd ) ist->reboot_armed = 1;
+ 5c0:	3fd00793          	li	a5,1021
+ 5c4:	faf69ae3          	bne	a3,a5,578 <usb_pid_handle_data+0x70>
+ 5c8:	4785                	li	a5,1
+ 5ca:	bf51                	j	55e <usb_pid_handle_data+0x56>
+		if( reqShl == (0x0680>>1) ) // GET_DESCRIPTOR = 6 (msb)
+ 5cc:	34000613          	li	a2,832
+ 5d0:	06c79663          	bne	a5,a2,63c <usb_pid_handle_data+0x134>
+ 5d4:	6785                	lui	a5,0x1
+ 5d6:	b3478793          	addi	a5,a5,-1228 # b34 <descriptor_list>
+ 5da:	04878513          	addi	a0,a5,72
+					e->max_len = (swLen < elLen)?swLen:elLen;
+ 5de:	832e                	mv	t1,a1
+				if( dl->lIndexValue == wvi )
+ 5e0:	4390                	lw	a2,0(a5)
+ 5e2:	02d61063          	bne	a2,a3,602 <usb_pid_handle_data+0xfa>
+					e->opaque = (uint8_t*)dl->addr;
+ 5e6:	43d0                	lw	a2,4(a5)
+ 5e8:	df10                	sw	a2,56(a4)
+					uint16_t elLen = dl->length;
+ 5ea:	0087c603          	lbu	a2,8(a5)
+					e->max_len = (swLen < elLen)?swLen:elLen;
+ 5ee:	01061293          	slli	t0,a2,0x10
+ 5f2:	0102d293          	srli	t0,t0,0x10
+ 5f6:	0055f363          	bgeu	a1,t0,5fc <usb_pid_handle_data+0xf4>
+ 5fa:	861a                	mv	a2,t1
+ 5fc:	0642                	slli	a2,a2,0x10
+ 5fe:	8241                	srli	a2,a2,0x10
+ 600:	db10                	sw	a2,48(a4)
+			for( i = 0; i < DESCRIPTOR_LIST_ENTRIES; i++ )
+ 602:	07b1                	addi	a5,a5,12
+ 604:	fca79ee3          	bne	a5,a0,5e0 <usb_pid_handle_data+0xd8>
+			if( !e->max_len ) LogUEvent( 1234, dl->lIndexValue, dl->length, 0 );
+ 608:	5b1c                	lw	a5,48(a4)
+ 60a:	f7bd                	bnez	a5,578 <usb_pid_handle_data+0x70>
+	int event = eventhead;
+ 60c:	c041c783          	lbu	a5,-1020(gp) # 20000000 <eventhead>
+	uint32_t * e = &events[event*4];
+ 610:	c0818693          	addi	a3,gp,-1016 # 20000004 <events>
+ 614:	00479713          	slli	a4,a5,0x4
+ 618:	9736                	add	a4,a4,a3
+	e[0] = a;
+ 61a:	4d200693          	li	a3,1234
+ 61e:	c314                	sw	a3,0(a4)
+	e[1] = b;
+ 620:	040906b7          	lui	a3,0x4090
+ 624:	30368693          	addi	a3,a3,771 # 4090303 <rv003usb.c.46a51938+0x408d424>
+	eventhead = (event + 1) & (NUMUEVENTS-1);
+ 628:	0785                	addi	a5,a5,1
+	e[1] = b;
+ 62a:	c354                	sw	a3,4(a4)
+	eventhead = (event + 1) & (NUMUEVENTS-1);
+ 62c:	8bfd                	andi	a5,a5,31
+	e[2] = c;
+ 62e:	46a1                	li	a3,8
+ 630:	c714                	sw	a3,8(a4)
+	e[3] = d;
+ 632:	00072623          	sw	zero,12(a4)
+	eventhead = (event + 1) & (NUMUEVENTS-1);
+ 636:	c0f18223          	sb	a5,-1020(gp) # 20000000 <eventhead>
+}
+ 63a:	bf3d                	j	578 <usb_pid_handle_data+0x70>
+		else if( reqShl == (0x0500>>1) ) // SET_ADDRESS = 0x05
+ 63c:	28000613          	li	a2,640
+ 640:	00c79463          	bne	a5,a2,648 <usb_pid_handle_data+0x140>
+			ist->my_address = wvi;
+ 644:	c354                	sw	a3,4(a4)
+ 646:	bf0d                	j	578 <usb_pid_handle_data+0x70>
+	LogUEvent( SysTick->CNT, s->wRequestTypeLSBRequestMSB, s->lValueLSBIndexMSB, s->wLength );
+ 648:	e000f7b7          	lui	a5,0xe000f
+ 64c:	0087a283          	lw	t0,8(a5) # e000f008 <_eusrstack+0xc000e808>
+	int event = eventhead;
+ 650:	c041c783          	lbu	a5,-1020(gp) # 20000000 <eventhead>
+	uint32_t * e = &events[event*4];
+ 654:	c0818613          	addi	a2,gp,-1016 # 20000004 <events>
+ 658:	00479713          	slli	a4,a5,0x4
+	eventhead = (event + 1) & (NUMUEVENTS-1);
+ 65c:	0785                	addi	a5,a5,1
+	uint32_t * e = &events[event*4];
+ 65e:	9732                	add	a4,a4,a2
+	eventhead = (event + 1) & (NUMUEVENTS-1);
+ 660:	8bfd                	andi	a5,a5,31
+	e[0] = a;
+ 662:	00572023          	sw	t0,0(a4)
+ 666:	00672223          	sw	t1,4(a4)
+	e[2] = c;
+ 66a:	c714                	sw	a3,8(a4)
+ 66c:	c74c                	sw	a1,12(a4)
+	eventhead = (event + 1) & (NUMUEVENTS-1);
+ 66e:	c0f18223          	sb	a5,-1020(gp) # 20000000 <eventhead>
+}
+ 672:	b719                	j	578 <usb_pid_handle_data+0x70>
+
+00000674 <EXTI7_0_IRQHandler>:
+#endif
+.global EXTI7_0_IRQHandler
+
+.balign 4
+EXTI7_0_IRQHandler:
+	addi	sp,sp,-80
+ 674:	715d                	addi	sp,sp,-80
+	sw	a0, 0(sp)
+ 676:	c02a                	sw	a0,0(sp)
+	sw	a5, 20(sp)
+ 678:	ca3e                	sw	a5,20(sp)
+	la a5, USB_GPIO_BASE
+ 67a:	400117b7          	lui	a5,0x40011
+ 67e:	40078793          	addi	a5,a5,1024 # 40011400 <_eusrstack+0x20010c00>
+	c.lw a0, INDR_OFFSET(a5) // MUST check SE0 immediately.
+ 682:	4788                	lw	a0,8(a5)
+	c.andi a0, USB_DMASK
+ 684:	8961                	andi	a0,a0,24
+
+	sw	a1, 4(sp)
+ 686:	c22e                	sw	a1,4(sp)
+	sw	a2, 8(sp)
+ 688:	c432                	sw	a2,8(sp)
+	sw	a3, 12(sp)
+ 68a:	c636                	sw	a3,12(sp)
+	sw	a4, 16(sp)
+ 68c:	c83a                	sw	a4,16(sp)
+	sw	s1, 28(sp)
+ 68e:	ce26                	sw	s1,28(sp)
+	c.lw a2, 0(a1)
+	c.andi a2, USB_EXTI_DMASK
+	c.beqz a2, another_interrupt_check
+#endif
+
+	SAVE_DEBUG_MARKER( 48 );
+ 690:	d812                	sw	tp,48(sp)
+	DEBUG_TICK_SETUP
+ 692:	40013237          	lui	tp,0x40013
+ 696:	c5820213          	addi	tp,tp,-936 # 40012c58 <_eusrstack+0x20012458>
+	c.lw a1, INDR_OFFSET(a5)
+ 69a:	478c                	lw	a1,8(a5)
+	c.andi a1, USB_DMASK;
+ 69c:	89e1                	andi	a1,a1,24
+	auipc a0, %hi(handle_se0_keepalive)
+	addi a0, a0, %lo(handle_se0_keepalive)
+	c.jr a0
+	1:
+#else
+	c.beqz a0, handle_se0_keepalive
+ 69e:	22050663          	beqz	a0,8ca <handle_se0_keepalive>
+#endif
+
+	VOOXDELAY
+	c.lw a0, INDR_OFFSET(a5); c.andi a0, USB_DMASK; bne a0, a1, syncout
+ 6a2:	4788                	lw	a0,8(a5)
+ 6a4:	8961                	andi	a0,a0,24
+ 6a6:	02b51b63          	bne	a0,a1,6dc <syncout>
+	VOOXDELAY
+	c.lw a0, INDR_OFFSET(a5); c.andi a0, USB_DMASK; bne a0, a1, syncout
+ 6aa:	4788                	lw	a0,8(a5)
+ 6ac:	8961                	andi	a0,a0,24
+ 6ae:	02b51763          	bne	a0,a1,6dc <syncout>
+	VOOXDELAY
+	c.lw a0, INDR_OFFSET(a5); c.andi a0, USB_DMASK; bne a0, a1, syncout
+ 6b2:	4788                	lw	a0,8(a5)
+ 6b4:	8961                	andi	a0,a0,24
+ 6b6:	02b51363          	bne	a0,a1,6dc <syncout>
+	VOOXDELAY
+	c.lw a0, INDR_OFFSET(a5); c.andi a0, USB_DMASK; bne a0, a1, syncout
+ 6ba:	4788                	lw	a0,8(a5)
+ 6bc:	8961                	andi	a0,a0,24
+ 6be:	00b51f63          	bne	a0,a1,6dc <syncout>
+	VOOXDELAY
+	c.lw a0, INDR_OFFSET(a5); c.andi a0, USB_DMASK; bne a0, a1, syncout
+ 6c2:	4788                	lw	a0,8(a5)
+ 6c4:	8961                	andi	a0,a0,24
+ 6c6:	00b51b63          	bne	a0,a1,6dc <syncout>
+	VOOXDELAY
+	c.lw a0, INDR_OFFSET(a5); c.andi a0, USB_DMASK; bne a0, a1, syncout
+ 6ca:	4788                	lw	a0,8(a5)
+ 6cc:	8961                	andi	a0,a0,24
+ 6ce:	00b51763          	bne	a0,a1,6dc <syncout>
+	VOOXDELAY
+	c.lw a0, INDR_OFFSET(a5); c.andi a0, USB_DMASK; bne a0, a1, syncout
+ 6d2:	4788                	lw	a0,8(a5)
+ 6d4:	8961                	andi	a0,a0,24
+ 6d6:	00b51363          	bne	a0,a1,6dc <syncout>
+	VOOXDELAY
+	c.j syncout
+ 6da:	a009                	j	6dc <syncout>
+
+000006dc <syncout>:
+syncout:
+	sw	s0, 24(sp)
+ 6dc:	cc22                	sw	s0,24(sp)
+	li a2, 0
+ 6de:	4601                	li	a2,0
+	sw	t0, 32(sp)  // XXX NOTE: This is actually unused register - remove some day?
+ 6e0:	d016                	sw	t0,32(sp)
+	sw	t1, 36(sp)
+ 6e2:	d21a                	sw	t1,36(sp)
+
+000006e4 <preamble_loop>:
+	
+	// This is actually somewhat late.
+	// The preamble loop should try to make it earlier.
+.balign 4
+preamble_loop:
+	DEBUG_TICK_MARK
+ 6e4:	00022023          	sw	zero,0(tp) # 0 <InterruptVector>
+	c.lw a0, INDR_OFFSET(a5);
+ 6e8:	4788                	lw	a0,8(a5)
+	c.andi a0, USB_DMASK; // Can just change to andi without anything extra
+ 6ea:	8961                	andi	a0,a0,24
+	VOOXDELAY
+	c.beqz a0, done_usb_message // SE0 here?
+ 6ec:	16050f63          	beqz	a0,86a <done_usb_message>
+	c.xor a0, a1;
+ 6f0:	8d2d                	xor	a0,a0,a1
+	c.xor a1, a0; // Recover a1.
+ 6f2:	8da9                	xor	a1,a1,a0
+	j 1f; 1: // 4 cycles?
+ 6f4:	a009                	j	6f6 <preamble_loop+0x12>
+	VOOXDELAY
+	c.beqz a0, done_preamble
+ 6f6:	c909                	beqz	a0,708 <done_preamble>
+	j 1f; 1: // 4 cycles?
+ 6f8:	a009                	j	6fa <preamble_loop+0x16>
+	c.lw s0, INDR_OFFSET(a5);
+ 6fa:	4780                	lw	s0,8(a5)
+	c.andi s0, USB_DMASK;
+ 6fc:	8861                	andi	s0,s0,24
+	c.xor s0, a1
+ 6fe:	8c2d                	xor	s0,s0,a1
+
+	// TRICKY: This helps retime the USB sync.
+	// If s0 is nonzero, then it's changed (we're going too slow)
+	VOOXDELAY
+	c.bnez s0, 2f;  // This code takes 6 cycles or 8 cycles, depending.
+ 700:	e011                	bnez	s0,704 <preamble_loop+0x20>
+	c.j 1f; 1:
+ 702:	a009                	j	704 <preamble_loop+0x20>
+	2:
+	j preamble_loop // 4 cycles
+ 704:	b7c5                	j	6e4 <preamble_loop>
+ 706:	0001                	nop
+
+00000708 <done_preamble>:
+.balign 4
+done_preamble:
+	sw  t2, 40(sp)
+ 708:	d41e                	sw	t2,40(sp)
+	sw  ra, 52(sp)
+ 70a:	da06                	sw	ra,52(sp)
+	// 16-byte temporary buffer at 56+sp
+
+	// XXX TODO: Do one byte here to determine the header byte and from that set the CRC.
+	c.li s1, 8
+ 70c:	44a1                	li	s1,8
+
+	// This is the first bit that matters.
+	c.li s0, 6 // 1 runs.
+ 70e:	4419                	li	s0,6
+
+	c.nop;
+ 710:	0001                	nop
+ 712:	0001                	nop
+
+00000714 <packet_type_loop>:
+packet_type_loop:
+	// Up here to delay loop a tad, and we need to execute them anyway.
+	// TODO: Maybe we could further sync bits here instead of take up time?
+	// I.e. can we do what we're doing above, here, and take less time, but sync
+	// up when possible.
+	li a3, 0xffff // Starting CRC of 0.   Because USB doesn't respect reverse CRCing.
+ 714:	66c1                	lui	a3,0x10
+ 716:	16fd                	addi	a3,a3,-1 # ffff <rv003usb.c.46a51938+0xd120>
+	li a4, 0xa001
+ 718:	6729                	lui	a4,0xa
+ 71a:	0705                	addi	a4,a4,1 # a001 <rv003usb.c.46a51938+0x7122>
+	addi  t2, sp, DATA_PTR_OFFSET //rv003usb_internal_data
+ 71c:	03f10393          	addi	t2,sp,63
+	la  t0, 0x80
+ 720:	08000293          	li	t0,128
+#if defined(CH32V00x) && CH32V00x
+	c.j 1f; 1:
+	c.j 1f; 1:
+#else 
+	c.nop
+ 724:	0001                	nop
+ 726:	0001                	nop
+#endif
+
+	DEBUG_TICK_MARK // Timing of this is not equal to VOOXDELAY (for not obvious reason)
+ 728:	00022023          	sw	zero,0(tp) # 0 <InterruptVector>
+	// VOOXDELAY
+	c.lw a0, INDR_OFFSET(a5);
+ 72c:	4788                	lw	a0,8(a5)
+	c.andi a0, USB_DMASK; // Possible to convert to non-compressed version
+ 72e:	8961                	andi	a0,a0,24
+	c.beqz a0, done_usb_message // Not se0 complete, that can't happen here and be valid.
+ 730:	12050d63          	beqz	a0,86a <done_usb_message>
+	c.xor a0, a1;
+ 734:	8d2d                	xor	a0,a0,a1
+	c.xor a1, a0; // Recover a1, for next cycle
+ 736:	8da9                	xor	a1,a1,a0
+	//c.addi a0, 1 // 00 -> 1, 11 -> 100
+	//c.andi a0, 1 // If 1, 1 if 0, 0
+#if defined(CH32V00x) && CH32V00x
+	// c.nop // I don't understand why deliberately pushing loop off the sync makes USB work better...
+#endif
+	c.nop
+ 738:	0001                	nop
+	seqz a0, a0
+ 73a:	00153513          	seqz	a0,a0
+
+	// Write header into byte in reverse order, because we can.
+	c.slli a2, 1
+ 73e:	0606                	slli	a2,a2,0x1
+	c.or a2, a0
+ 740:	8e49                	or	a2,a2,a0
+
+	// Handle bit stuffing rules.
+	c.addi a0, -1 // 0->0xffffffff 1->0
+ 742:	157d                	addi	a0,a0,-1
+	c.or s0, a0
+ 744:	8c49                	or	s0,s0,a0
+	c.andi s0, 7
+ 746:	881d                	andi	s0,s0,7
+	c.addi s0, -1
+ 748:	147d                	addi	s0,s0,-1
+	c.addi s1, -1
+ 74a:	14fd                	addi	s1,s1,-1
+	c.bnez s1, packet_type_loop
+ 74c:	f4e1                	bnez	s1,714 <packet_type_loop>
+///////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////	
+
+	// XXX Here, figure out CRC polynomial.
+
+	li s1, (USB_BUFFER_SIZE*8) // # of bits we could read.
+ 74e:	06000493          	li	s1,96
+	//
+	// When we get here, packet type is loaded in a2.
+	// If packet type is 0xXX01 or 0xXX11
+	// the LSBs are the inverted packet type.
+	// we can branch off of bit 2.
+	andi a0, a2, 0x0c
+ 752:	00c67513          	andi	a0,a2,12
+
+	// if a0 is 1 then it's DATA (full CRC) otherwise,
+	// (0) for setup or PARTIAL CRC.
+	// Careful:  This has to take a constant amount of time either way the branch goes.
+	VOOXDELAY
+	c.beqz a0, data_crc
+ 756:	c509                	beqz	a0,760 <data_crc>
+	c.li a4, 0x14	
+ 758:	4751                	li	a4,20
+	c.li a3, 0x1e
+ 75a:	46f9                	li	a3,30
+ 75c:	00000013          	.word	0x00000013
+
+00000760 <data_crc>:
+
+///////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////	
+.balign 4
+is_end_of_byte:
+	HANDLE_EOB_YES
+ 760:	00c38023          	sb	a2,0(t2)
+ 764:	00138393          	.word	0x00138393
+
+00000768 <bit_process>:
+	// end-of-byte.
+.balign 4
+bit_process:
+	// Debug blip
+	// c.lw a4, INDR_OFFSET(a5);
+	DEBUG_TICK_MARK	// Changing order of these two breaks things
+ 768:	00022023          	sw	zero,0(tp) # 0 <InterruptVector>
+	c.lw a0, INDR_OFFSET(a5);
+ 76c:	4788                	lw	a0,8(a5)
+	c.andi a0, USB_DMASK;
+ 76e:	8961                	andi	a0,a0,24
+	c.xor a0, a1;
+ 770:	8d2d                	xor	a0,a0,a1
+
+	// VOOXDELAY
+#if defined(CH32V00x) && CH32V00x
+	c.nop
+#endif
+	c.beqz a0, handle_one_bit
+ 772:	c50d                	beqz	a0,79c <handle_one_bit>
+
+00000774 <handle_zero_bit>:
+handle_zero_bit:
+	c.xor a1, a0; // Recover a1, for next cycle
+ 774:	8da9                	xor	a1,a1,a0
+	// I was thinking we could put the resync code here.
+#if defined(CH32V00x) && CH32V00x
+	VOOXDELAY
+	c.nop
+#else
+	c.j 1f; 1:  //Delay 4 cycles.
+ 776:	a009                	j	778 <handle_zero_bit+0x4>
+#endif
+
+	c.li s0, 6      // reset runs-of-one.
+ 778:	4419                	li	s0,6
+	VOOXDELAY
+	c.beqz a1, se0_complete
+ 77a:	c9bd                	beqz	a1,7f0 <se0_complete>
+
+	// Handle CRC (0 bit)  (From @Domkeykong)
+	slli a0,a3,31 // Put a3s LSB into a0s MSB
+ 77c:	01f69513          	slli	a0,a3,0x1f
+	c.srai a0,31  // Copy MSB into all other bits
+ 780:	857d                	srai	a0,a0,0x1f
+	c.srli a3,1
+ 782:	8285                	srli	a3,a3,0x1
+	c.and  a0, a4
+ 784:	8d79                	and	a0,a0,a4
+	c.xor  a3, a0
+ 786:	8ea9                	xor	a3,a3,a0
+
+	c.srli a2, 1;  // shift a2 down by 1
+ 788:	8205                	srli	a2,a2,0x1
+	HANDLE_NEXT_BYTE(is_end_of_byte, beqz)
+ 78a:	14fd                	addi	s1,s1,-1
+ 78c:	0074f513          	andi	a0,s1,7
+ 790:	d961                	beqz	a0,760 <data_crc>
+	VOOXDELAY
+	VOOXDELAY
+	VOOXDELAY
+
+#if !defined(CH32V00x) || !CH32V00x
+	c.nop
+ 792:	0001                	nop
+	c.nop
+ 794:	0001                	nop
+#endif
+	c.nop
+ 796:	0001                	nop
+	c.bnez s1, bit_process // + 4 cycles
+ 798:	f8e1                	bnez	s1,768 <bit_process>
+	c.j done_usb_message
+ 79a:	a8c1                	j	86a <done_usb_message>
+
+0000079c <handle_one_bit>:
+.balign 4
+handle_one_bit:
+#if defined(CH32V00x) && CH32V00x
+	c.nop;
+#endif
+	c.addi s0, -1; // Count # of runs of 1 (subtract 1)
+ 79c:	147d                	addi	s0,s0,-1
+	//HANDLE_CRC (1 bit)
+	andi a0, a3, 1
+ 79e:	0016f513          	andi	a0,a3,1
+	c.addi a0, -1
+ 7a2:	157d                	addi	a0,a0,-1
+	c.and a0, a4
+ 7a4:	8d79                	and	a0,a0,a4
+	c.srli a3, 1
+ 7a6:	8285                	srli	a3,a3,0x1
+	c.xor a3, a0
+ 7a8:	8ea9                	xor	a3,a3,a0
+
+	c.srli a2, 1;  // shift a2 down by 1
+ 7aa:	8205                	srli	a2,a2,0x1
+	ori a2, a2, 0x80
+ 7ac:	08066613          	ori	a2,a2,128
+	VOOXDELAY
+	c.beqz s0, handle_bit_stuff;
+ 7b0:	c811                	beqz	s0,7c4 <handle_bit_stuff>
+
+	HANDLE_NEXT_BYTE(is_end_of_byte, beqz)
+ 7b2:	14fd                	addi	s1,s1,-1
+ 7b4:	0074f513          	andi	a0,s1,7
+ 7b8:	d545                	beqz	a0,760 <data_crc>
+	VOOXDELAY
+	VOOXDELAY
+	VOOXDELAY
+#if !defined(CH32V00x) || !CH32V00x
+	c.nop
+ 7ba:	0001                	nop
+	c.nop
+ 7bc:	0001                	nop
+#endif
+	c.nop
+ 7be:	0001                	nop
+	c.bnez s1, bit_process // + 4 cycles
+ 7c0:	f4c5                	bnez	s1,768 <bit_process>
+	c.j done_usb_message
+ 7c2:	a065                	j	86a <done_usb_message>
+
+000007c4 <handle_bit_stuff>:
+
+handle_bit_stuff:
+	// We want to wait a little bit, then read another byte, and make
+	// sure everything is well, before heading back into the main loop
+	// Debug blip
+	HANDLE_NEXT_BYTE(not_is_end_of_byte_and_bit_stuffed, bnez)
+ 7c4:	14fd                	addi	s1,s1,-1
+ 7c6:	0074f513          	andi	a0,s1,7
+ 7ca:	e509                	bnez	a0,7d4 <not_is_end_of_byte_and_bit_stuffed>
+	HANDLE_EOB_YES
+ 7cc:	00c38023          	sb	a2,0(t2)
+ 7d0:	00138393          	.word	0x00138393
+
+000007d4 <not_is_end_of_byte_and_bit_stuffed>:
+
+not_is_end_of_byte_and_bit_stuffed:
+	DEBUG_TICK_MARK
+ 7d4:	00022023          	sw	zero,0(tp) # 0 <InterruptVector>
+	c.lw a0, INDR_OFFSET(a5);
+ 7d8:	4788                	lw	a0,8(a5)
+	c.andi a0, USB_DMASK; // Simply change to andi, nothing extra
+ 7da:	8961                	andi	a0,a0,24
+	VOOXDELAY
+	c.beqz a0, se0_complete
+ 7dc:	c911                	beqz	a0,7f0 <se0_complete>
+	c.xor a0, a1;
+ 7de:	8d2d                	xor	a0,a0,a1
+	c.xor a1, a0; // Recover a1, for next cycle.
+ 7e0:	8da9                	xor	a1,a1,a0
+
+	// If a0 is a 0 then that's bad, we just did a bit stuff
+        //   and a0 == 0 means there was no signal transition
+	VOOXDELAY
+	c.beqz a0, done_usb_message
+ 7e2:	c541                	beqz	a0,86a <done_usb_message>
+
+	// Reset bit stuff, delay, then continue onto the next actual bit
+	c.li s0, 6;
+ 7e4:	4419                	li	s0,6
+
+	c.nop;
+ 7e6:	0001                	nop
+	nx6p3delay( 2, a0 )
+ 7e8:	450d                	li	a0,3
+ 7ea:	157d                	addi	a0,a0,-1
+ 7ec:	fd7d                	bnez	a0,7ea <not_is_end_of_byte_and_bit_stuffed+0x16>
+
+	VOOXDELAY
+	c.bnez s1, bit_process // + 4 cycles
+ 7ee:	fcad                	bnez	s1,768 <bit_process>
+
+000007f0 <se0_complete>:
+
+.balign 4
+se0_complete:
+	// This is triggered when we finished getting a packet.
+	andi a0, s1, 7; // Make sure we received an even number of bytes.
+ 7f0:	0074f513          	andi	a0,s1,7
+	VOOXDELAY
+	c.bnez a0, done_usb_message
+ 7f4:	e93d                	bnez	a0,86a <done_usb_message>
+
+
+	// Special: handle ACKs?
+	// Now we have to decide what we're doing based on the
+	// packet type.
+	addi  a1, sp, DATA_PTR_OFFSET
+ 7f6:	03f10593          	addi	a1,sp,63
+ 7fa:	2188                	.short	0x2188
+	XW_C_LBU(a0, a1, 0);	//lbu  a0, 0(a1)
+	c.addi a1, 1
+ 7fc:	0585                	addi	a1,a1,1
+	// 1001 => 10010110 => PID IN
+	// 0001 => 10000111 => PID_OUT
+	// 1101 => 10110100 => SETUP    (OK)
+
+	// a0 contains first 4 bytes.
+	la ra, done_usb_message_in // Common return address for all function calls.
+ 7fe:	00000097          	auipc	ra,0x0
+ 802:	06c08093          	addi	ra,ra,108 # 86a <done_usb_message>
+
+	// For ACK don't worry about CRC.
+	addi a5, a0, -0b01001011
+ 806:	fb550793          	addi	a5,a0,-75
+
+	RESTORE_DEBUG_MARKER(48) // restore x4 for whatever in C land.
+ 80a:	5242                	lw	tp,48(sp)
+
+	la a4, rv003usb_internal_data
+ 80c:	e0818713          	addi	a4,gp,-504 # 20000204 <rv003usb_internal_data>
+
+	// ACK doesn't need good CRC.
+#if !defined(CH32V00x) || !CH32V00x
+	c.beqz a5, usb_pid_handle_ack
+ 810:	c7c9                	beqz	a5,89a <usb_pid_handle_ack>
+	addi t1, t1, %lo(usb_pid_handle_ack)
+	c.bnez a5, 1f
+	c.jr t1
+	1:
+#endif
+	c.bnez a3, crc_for_tokens_would_be_bad_maybe_data
+ 812:	ea85                	bnez	a3,842 <crc_for_tokens_would_be_bad_maybe_data>
+
+00000814 <may_be_a_token>:
+ 814:	2192                	.short	0x2192
+may_be_a_token:
+	// Our CRC is 0, so we might be a token.
+
+	// Do token-y things.
+	XW_C_LHU( a2, a1, 0 )
+	andi a0, a2, 0x7f // addr
+ 816:	07f67513          	andi	a0,a2,127
+	c.srli a2, 7
+ 81a:	821d                	srli	a2,a2,0x7
+	c.andi a2, 0xf    // endp
+ 81c:	8a3d                	andi	a2,a2,15
+	li s0, ENDPOINTS
+ 81e:	440d                	li	s0,3
+	bgeu a2, s0, done_usb_message // Make sure < ENDPOINTS
+ 820:	04867563          	bgeu	a2,s0,86a <done_usb_message>
+	c.beqz a0,  yes_check_tokens
+ 824:	c501                	beqz	a0,82c <yes_check_tokens>
+ 826:	2340                	.short	0x2340
+	// Otherwise, we might have our assigned address.
+	XW_C_LBU(s0, a4, MY_ADDRESS_OFFSET_BYTES);	//	lbu s0, MY_ADDRESS_OFFSET_BYTES(a4)
+	bne s0, a0, done_usb_message // addr != 0 && addr != ours.
+ 828:	04a41163          	bne	s0,a0,86a <done_usb_message>
+
+0000082c <yes_check_tokens>:
+yes_check_tokens:
+#if !defined(CH32V00x) || !CH32V00x
+	addi a5, a5, (0b01001011-0b10000111)
+ 82c:	fc478793          	addi	a5,a5,-60
+	c.beqz a5, usb_pid_handle_out
+ 830:	cbd9                	beqz	a5,8c6 <usb_pid_handle_out>
+	c.addi a5, (0b10000111-0b10010110)
+ 832:	17c5                	addi	a5,a5,-15
+	c.beqz a5, usb_pid_handle_in
+ 834:	00079463          	bnez	a5,83c <yes_check_tokens+0x10>
+ 838:	bf9ff06f          	j	430 <usb_pid_handle_in>
+	c.addi a5, (0b10010110-0b10110100)
+ 83c:	1789                	addi	a5,a5,-30
+	c.beqz a5, usb_pid_handle_setup
+ 83e:	cbad                	beqz	a5,8b0 <usb_pid_handle_setup>
+
+	c.j done_usb_message_in
+ 840:	a02d                	j	86a <done_usb_message>
+
+00000842 <crc_for_tokens_would_be_bad_maybe_data>:
+	c.jr t1
+#endif
+
+	// CRC is nonzero. (Good for Data packets)
+crc_for_tokens_would_be_bad_maybe_data:
+	li s0, 0xb001  // UGH: You can't use the CRC16 in reverse :(
+ 842:	642d                	lui	s0,0xb
+ 844:	0405                	addi	s0,s0,1 # b001 <rv003usb.c.46a51938+0x8122>
+	c.sub a3, s0
+ 846:	8e81                	sub	a3,a3,s0
+	c.bnez a3, done_usb_message_in
+ 848:	e28d                	bnez	a3,86a <done_usb_message>
+	// Good CRC!!
+	sub a3, t2, a1 //a3 = # of bytes read..
+ 84a:	40b386b3          	sub	a3,t2,a1
+	c.addi a3, 1
+ 84e:	0685                	addi	a3,a3,1
+	addi a5, a5, (0b01001011-0b11000011)
+ 850:	f8878793          	addi	a5,a5,-120
+	c.li a2, 0
+ 854:	4601                	li	a2,0
+#if !defined(CH32V00x) || !CH32V00x
+	c.beqz a5, usb_pid_handle_data
+ 856:	00079463          	bnez	a5,85e <crc_for_tokens_would_be_bad_maybe_data+0x1c>
+ 85a:	cafff06f          	j	508 <usb_pid_handle_data>
+	c.addi a5, (0b11000011-0b11010010)
+ 85e:	17c5                	addi	a5,a5,-15
+	c.li a2, 1
+ 860:	4605                	li	a2,1
+	c.beqz a5, usb_pid_handle_data
+ 862:	00079463          	bnez	a5,86a <done_usb_message>
+ 866:	ca3ff06f          	j	508 <usb_pid_handle_data>
+
+0000086a <done_usb_message>:
+#endif
+
+done_usb_message:
+done_usb_message_in:
+
+	lw s0, 24(sp)
+ 86a:	4462                	lw	s0,24(sp)
+	lw s1, 28(sp)
+ 86c:	44f2                	lw	s1,28(sp)
+	lw t0, 32(sp)
+ 86e:	5282                	lw	t0,32(sp)
+	lw t1, 36(sp)
+ 870:	5312                	lw	t1,36(sp)
+	lw t2, 40(sp)
+ 872:	53a2                	lw	t2,40(sp)
+	lw ra, 52(sp)
+ 874:	50d2                	lw	ra,52(sp)
+
+00000876 <ret_from_se0>:
+another_interrupt_handler:
+	RV003_ADD_EXTI_HANDLER
+#endif
+
+ret_from_se0:
+	lw s1, 28(sp)
+ 876:	44f2                	lw	s1,28(sp)
+	RESTORE_DEBUG_MARKER(48)
+ 878:	5242                	lw	tp,48(sp)
+	lw a2, 8(sp)
+ 87a:	4622                	lw	a2,8(sp)
+	lw a3, 12(sp)
+ 87c:	46b2                	lw	a3,12(sp)
+	lw a4, 16(sp)
+ 87e:	4742                	lw	a4,16(sp)
+	lw a1, 4(sp)
+ 880:	4592                	lw	a1,4(sp)
+
+00000882 <interrupt_complete>:
+
+interrupt_complete:
+	// Acknowledge interrupt.
+	// EXTI->INTFR = 1<<4
+	c.j 1f; 1: // Extra little bit of delay to make sure we don't accidentally false fire.
+ 882:	a009                	j	884 <interrupt_complete+0x2>
+
+	la a5, EXTI_BASE + 20
+ 884:	400107b7          	lui	a5,0x40010
+ 888:	41478793          	addi	a5,a5,1044 # 40010414 <_eusrstack+0x2000fc14>
+#ifdef RV003_ADD_EXTI_MASK
+	li a0, (RV003_ADD_EXTI_MASK|(1<<USB_PIN_DM))
+#else
+	li a0, (1<<USB_PIN_DM)
+ 88c:	4541                	li	a0,16
+#endif
+	sw a0, 0(a5)
+ 88e:	c388                	sw	a0,0(a5)
+	
+	// Restore stack.
+	lw a0, 0(sp)
+ 890:	4502                	lw	a0,0(sp)
+	lw a5, 20(sp)
+ 892:	47d2                	lw	a5,20(sp)
+	addi sp,sp,80
+ 894:	6161                	addi	sp,sp,80
+	mret
+ 896:	30200073          	mret
+
+0000089a <usb_pid_handle_ack>:
+	return;
+}
+*/
+
+usb_pid_handle_ack:
+	c.lw a2, 0(a4) //ist->current_endpoint -> endp;
+ 89a:	4310                	lw	a2,0(a4)
+	c.slli a2, 5
+ 89c:	0616                	slli	a2,a2,0x5
+	c.add a2, a4
+ 89e:	963a                	add	a2,a2,a4
+
+	c.lw a0, (ENDP_OFFSET+EP_TOGGLE_IN_OFFSET)(a2) // toggle_in=!toggle_in
+ 8a0:	4e48                	lw	a0,28(a2)
+	c.li a1, 1
+ 8a2:	4585                	li	a1,1
+	c.xor a0, a1
+ 8a4:	8d2d                	xor	a0,a0,a1
+	c.sw a0, (ENDP_OFFSET+EP_TOGGLE_IN_OFFSET)(a2)
+ 8a6:	ce48                	sw	a0,28(a2)
+
+	c.lw a0, (ENDP_OFFSET+EP_COUNT_OFFSET)(a2) // count_in
+ 8a8:	5648                	lw	a0,44(a2)
+	c.addi a0, 1
+ 8aa:	0505                	addi	a0,a0,1
+	c.sw a0, (ENDP_OFFSET+EP_COUNT_OFFSET)(a2)
+ 8ac:	d648                	sw	a0,44(a2)
+
+#if defined(CH32V00x) && CH32V00x
+	ret
+#else
+	c.j done_usb_message_in
+ 8ae:	bf75                	j	86a <done_usb_message>
+
+000008b0 <usb_pid_handle_setup>:
+	e->count = 0;
+	e->toggle_in = 1;
+	ist->setup_request = 1;
+}*/
+usb_pid_handle_setup:
+	c.sw a2, 0(a4) // ist->current_endpoint = endp
+ 8b0:	c310                	sw	a2,0(a4)
+	c.li a1, 1
+ 8b2:	4585                	li	a1,1
+	c.sw a1, SETUP_REQUEST_OFFSET(a4) //ist->setup_request = 1;
+ 8b4:	c70c                	sw	a1,8(a4)
+	c.slli a2, 3+2
+ 8b6:	0616                	slli	a2,a2,0x5
+	c.add a2, a4
+ 8b8:	963a                	add	a2,a2,a4
+	c.sw a1, (ENDP_OFFSET+EP_TOGGLE_IN_OFFSET)(a2) //e->toggle_in = 1;
+ 8ba:	ce4c                	sw	a1,28(a2)
+	c.li a1, 0
+ 8bc:	4581                	li	a1,0
+	c.sw a1, (ENDP_OFFSET+EP_COUNT_OFFSET)(a2)  //e->count = 0;
+ 8be:	d64c                	sw	a1,44(a2)
+	c.sw a1, (ENDP_OFFSET+EP_OPAQUE_OFFSET)(a2)  //e->opaque = 0;
+ 8c0:	de0c                	sw	a1,56(a2)
+	c.sw a1, (ENDP_OFFSET+EP_TOGGLE_OUT_OFFSET)(a2) //e->toggle_out = 0;
+ 8c2:	d20c                	sw	a1,32(a2)
+
+#if defined(CH32V00x) && CH32V00x
+	ret
+#else
+	c.j done_usb_message_in	
+ 8c4:	b75d                	j	86a <done_usb_message>
+
+000008c6 <usb_pid_handle_out>:
+ 8c6:	a310                	.short	0xa310
+	//sb a2, 0(a4) //ist->current_endpoint = endp;
+	XW_C_SB( a2, a4, 0 ); // current_endpoint = endp
+#if defined(CH32V00x) && CH32V00x
+	ret
+#else
+	c.j done_usb_message_in
+ 8c8:	b74d                	j	86a <done_usb_message>
+
+000008ca <handle_se0_keepalive>:
+
+handle_se0_keepalive:
+	// In here, we want to do smart stuff with the
+	// 1ms tick.
+
+	la a0, SYSTICK
+ 8ca:	e000f537          	lui	a0,0xe000f
+	la a4, rv003usb_internal_data
+ 8ce:	e0818713          	addi	a4,gp,-504 # 20000204 <rv003usb_internal_data>
+	c.lw a1, LAST_SE0_OFFSET(a4) //last cycle count   last_se0_cyccount
+ 8d2:	4b0c                	lw	a1,16(a4)
+	c.lw a2, SYSTICK_CNT_OFFSET(a0) //this cycle count, in SYSTICK_CNT
+ 8d4:	4510                	lw	a2,8(a0)
+	c.sw a2, LAST_SE0_OFFSET(a4) //store it back to last_se0_cyccount
+ 8d6:	cb10                	sw	a2,16(a4)
+	c.sub a2, a1
+ 8d8:	8e0d                	sub	a2,a2,a1
+	c.sw a2, DELTA_SE0_OFFSET(a4) //record delta_se0_cyccount
+ 8da:	cb50                	sw	a2,20(a4)
+
+	li a1, 48000
+ 8dc:	65b1                	lui	a1,0xc
+ 8de:	b8058593          	addi	a1,a1,-1152 # bb80 <rv003usb.c.46a51938+0x8ca1>
+	c.sub a2, a1
+ 8e2:	8e0d                	sub	a2,a2,a1
+	// This is our deviance from 48MHz.
+
+	// Make sure we aren't in left field.
+	li a5, 4000
+ 8e4:	6785                	lui	a5,0x1
+ 8e6:	fa078793          	addi	a5,a5,-96 # fa0 <_data_lma+0x324>
+#if !defined(CH32V00x) || !CH32V00x
+	bge a2, a5, ret_from_se0
+ 8ea:	f8f656e3          	bge	a2,a5,876 <ret_from_se0>
+	li a5, -4000
+ 8ee:	77fd                	lui	a5,0xfffff
+ 8f0:	06078793          	addi	a5,a5,96 # fffff060 <_eusrstack+0xdfffe860>
+	blt a2, a5, ret_from_se0
+ 8f4:	f8f641e3          	blt	a2,a5,876 <ret_from_se0>
+	bge a2, a5, 1f
+	li a5, -4000
+	blt a2, a5, 1f
+#endif
+
+	c.lw a1, SE0_WINDUP_OFFSET(a4) // load windup se0_windup
+ 8f8:	4f0c                	lw	a1,24(a4)
+	c.add a1, a2
+ 8fa:	95b2                	add	a1,a1,a2
+	c.sw a1, SE0_WINDUP_OFFSET(a4) // save windup
+ 8fc:	cf0c                	sw	a1,24(a4)
+
+	// 0x40021000 = RCC.CTLR
+	la a4, 0x40021000
+ 8fe:	40021737          	lui	a4,0x40021
+	lw a0, 0(a4)
+ 902:	4308                	lw	a0,0(a4)
+	li a5, 0xffffff07  
+ 904:	f0700793          	li	a5,-249
+	and a0, a0, a5	// Mask off non-HSI
+ 908:	8d7d                	and	a0,a0,a5
+
+	// Decimate windup - use as HSIrim.
+	neg a1, a1
+ 90a:	40b005b3          	neg	a1,a1
+	srai a2, a1, 9
+ 90e:	4095d613          	srai	a2,a1,0x9
+	addi a2, a2, 16  // add HSI offset.
+ 912:	0641                	addi	a2,a2,16 # 1000010 <rv003usb.c.46a51938+0xffd131>
+
+	// Put trim in place in register.
+	slli a2, a2, 3
+ 914:	060e                	slli	a2,a2,0x3
+	or a0, a0, a2
+ 916:	8d51                	or	a0,a0,a2
+	sw a0, 0(a4)
+ 918:	c308                	sw	a0,0(a4)
+
+#if !defined(CH32V00x) || !CH32V00x
+	j ret_from_se0
+ 91a:	bfb1                	j	876 <ret_from_se0>
+
+0000091c <usb_send_empty>:
+#endif
+
+.balign 4
+//void usb_send_empty( uint32_t token );
+usb_send_empty:
+	c.mv a3, a0
+ 91c:	86aa                	mv	a3,a0
+	la a0, always0
+ 91e:	00000517          	auipc	a0,0x0
+ 922:	13a50513          	addi	a0,a0,314 # a58 <always0>
+	li a1, 2
+ 926:	4589                	li	a1,2
+	c.mv a2, a1
+ 928:	862e                	mv	a2,a1
+
+0000092a <usb_send_data>:
+//void usb_send_data( uint8_t * data, uint32_t length, uint32_t poly_function, uint32_t token );
+usb_send_data:
+	addi sp,sp,-16
+ 92a:	1141                	addi	sp,sp,-16
+	sw s0, 0(sp)
+ 92c:	c022                	sw	s0,0(sp)
+	sw s1, 4(sp)
+ 92e:	c226                	sw	s1,4(sp)
+
+	la a5, USB_GPIO_BASE
+ 930:	400117b7          	lui	a5,0x40011
+ 934:	40078793          	addi	a5,a5,1024 # 40011400 <_eusrstack+0x20010c00>
+
+	// ASAP: Turn the bus around and send our preamble + token.
+	c.lw a4, CFGLR_OFFSET(a5)
+ 938:	4398                	lw	a4,0(a5)
+
+	li s1, ~((0b1111<<(USB_PIN_DP*4)) | (0b1111<<(USB_PIN_DM*4)))
+ 93a:	fff014b7          	lui	s1,0xfff01
+ 93e:	14fd                	addi	s1,s1,-1 # fff00fff <_eusrstack+0xdff007ff>
+	and a4, s1, a4
+ 940:	8f65                	and	a4,a4,s1
+
+	// Convert D+/D- into 2MHz outputs
+#if !defined(CH32V00x) || !CH32V00x
+	li s1, ((0b0010<<(USB_PIN_DP*4)) | (0b0010<<(USB_PIN_DM*4)))
+ 942:	000224b7          	lui	s1,0x22
+#else
+	li s1, ((0b0001<<(USB_PIN_DP*4)) | (0b0001<<(USB_PIN_DM*4)))
+#endif
+	or a4, s1, a4
+ 946:	8f45                	or	a4,a4,s1
+
+	li s1, (1<<USB_PIN_DP) | (1<<(USB_PIN_DM+16))
+ 948:	001004b7          	lui	s1,0x100
+ 94c:	04a1                	addi	s1,s1,8 # 100008 <rv003usb.c.46a51938+0xfd129>
+	c.sw s1, BSHR_OFFSET(a5)
+ 94e:	cb84                	sw	s1,16(a5)
+
+	//00: Universal push-pull output mode
+	c.sw a4, CFGLR_OFFSET(a5)
+ 950:	c398                	sw	a4,0(a5)
+
+	li t1, (1<<USB_PIN_DP) | (1<<(USB_PIN_DM+16)) | (1<<USB_PIN_DM) | (1<<(USB_PIN_DP+16));
+ 952:	00180337          	lui	t1,0x180
+ 956:	0361                	addi	t1,t1,24 # 180018 <rv003usb.c.46a51938+0x17d139>
+
+	SAVE_DEBUG_MARKER( 8 )
+ 958:	c412                	sw	tp,8(sp)
+
+	// Save off our preamble and token.
+	c.slli a3, 7     //Put token further up so it gets sent later.
+ 95a:	069e                	slli	a3,a3,0x7
+	ori s0, a3, 0x40  
+ 95c:	0406e413          	ori	s0,a3,64
+
+	li t0, 0x0000
+ 960:	4281                	li	t0,0
+	VOOXDELAY
+	c.bnez a2, done_poly_check
+ 962:	e609                	bnez	a2,96c <done_poly_check>
+	li t0, 0xa001
+ 964:	62a9                	lui	t0,0xa
+ 966:	0285                	addi	t0,t0,1 # a001 <rv003usb.c.46a51938+0x7122>
+	li a2, 0xffff
+ 968:	6641                	lui	a2,0x10
+ 96a:	167d                	addi	a2,a2,-1 # ffff <rv003usb.c.46a51938+0xd120>
+
+0000096c <done_poly_check>:
+done_poly_check:
+
+	c.slli a1, 3 // bump up one extra to be # of bits
+ 96c:	058e                	slli	a1,a1,0x3
+	mv t2, a1
+ 96e:	83ae                	mv	t2,a1
+
+	// t0 is our polynomial
+	// a2 is our running CRC.
+	// a3 is our token.
+	DEBUG_TICK_SETUP
+ 970:	40013237          	lui	tp,0x40013
+ 974:	c5820213          	addi	tp,tp,-936 # 40012c58 <_eusrstack+0x20012458>
+
+	c.li a4, 6 // reset bit stuffing.
+ 978:	4719                	li	a4,6
+	c.li a1, 15 // 15 bits.
+ 97a:	45bd                	li	a1,15
+
+	//c.nop; c.nop; c.nop;
+	c.j pre_and_tok_send_inner_loop
+ 97c:	a011                	j	980 <pre_and_tok_send_inner_loop>
+ 97e:	0001                	nop
+
+00000980 <pre_and_tok_send_inner_loop>:
+		* We have to decrement our bit stuffing index.
+		* If it is 0, we can reset our bit stuffing index.
+	*/
+
+	// a3 is now the lsb of s0 (the 'next bit' to read out)
+	c.mv a3, s0
+ 980:	86a2                	mv	a3,s0
+	c.srli s0, 1 // Shift down into the next bit.
+ 982:	8005                	srli	s0,s0,0x1
+	c.andi a3, 1
+ 984:	8a85                	andi	a3,a3,1
+	// If a3 is 0, we should FLIP
+	// if a3 is 1, we should NOT flip.
+
+	c.addi a4, -1
+ 986:	177d                	addi	a4,a4,-1 # 40020fff <_eusrstack+0x200207ff>
+	VOOXDELAY
+	c.bnez a3, pre_and_tok_send_one_bit
+ 988:	e681                	bnez	a3,990 <pre_and_tok_send_one_bit>
+//Send 0 bit. (Flip)
+	// Flip s1 (our bshr setting) by xoring it.
+	// 10.....01
+	// 11.....11 (xor with)
+	// 01.....10
+	xor s1, s1, t1
+ 98a:	0064c4b3          	xor	s1,s1,t1
+	c.li a4, 6 // reset bit stuffing.
+ 98e:	4719                	li	a4,6
+
+00000990 <pre_and_tok_send_one_bit>:
+	// DO NOT flip.  Allow a4 to increment.
+// Deliberately unaligned for timing purposes.
+.balign 4
+pre_and_tok_send_one_bit:
+	sw s1, BSHR_OFFSET(a5)
+ 990:	cb84                	sw	s1,16(a5)
+	//Bit stuffing doesn't happen.
+	c.addi a1, -1
+ 992:	15fd                	addi	a1,a1,-1
+	VOOXDELAY
+	c.beqz a1, pre_and_tok_done_sending_data
+ 994:	c591                	beqz	a1,9a0 <pre_and_tok_done_sending_data>
+	nx6p3delay( 2, a3 );	c.nop;             // Free time!
+ 996:	468d                	li	a3,3
+ 998:	16fd                	addi	a3,a3,-1
+ 99a:	fefd                	bnez	a3,998 <pre_and_tok_send_one_bit+0x8>
+ 99c:	0001                	nop
+	c.j pre_and_tok_send_inner_loop
+ 99e:	b7cd                	j	980 <pre_and_tok_send_inner_loop>
+
+000009a0 <pre_and_tok_done_sending_data>:
+pre_and_tok_done_sending_data:
+////////////////////////////////////////////////////////////////////////////
+
+	// We have very little time here.  Just enough to do this.
+	//Restore size.
+	mv a1, t2//lw  a1, 12(sp)
+ 9a0:	859e                	mv	a1,t2
+	VOOXDELAY
+	c.beqz a1, no_really_done_sending_data  //No actual payload?  Bail!
+ 9a2:	c5ad                	beqz	a1,a0c <no_really_done_sending_data>
+	c.addi a1, -1
+ 9a4:	15fd                	addi	a1,a1,-1
+//	beqz t2, no_really_done_sending_data 
+
+	VOOXDELAY
+	bnez t0, done_poly_check2
+ 9a6:	00029463          	bnez	t0,9ae <done_poly_check2>
+	li a2, 0xffff
+ 9aa:	6641                	lui	a2,0x10
+ 9ac:	167d                	addi	a2,a2,-1 # ffff <rv003usb.c.46a51938+0xd120>
+
+000009ae <done_poly_check2>:
+ 9ae:	0001                	nop
+
+000009b0 <load_next_byte>:
+ 9b0:	2100                	.short	0x2100
+	// CH32v003 has the XW extension.
+	// this replaces: lb s0, 0(a0)
+	XW_C_LBU(s0, a0, 0);
+	// lb s0, 0(a0)
+	// .long 0x00150513 // addi a0, a0, 1  (For alignment's sake)
+	c.addi a0, 1
+ 9b2:	0505                	addi	a0,a0,1
+
+000009b4 <send_inner_loop>:
+		* We have to decrement our bit stuffing index.
+		* If it is 0, we can reset our bit stuffing index.
+	*/
+
+	// a3 is now the lsb of s0 (the 'next bit' to read out)
+	c.mv a3, s0
+ 9b4:	86a2                	mv	a3,s0
+	c.andi a3, 1
+ 9b6:	8a85                	andi	a3,a3,1
+	VOOXDELAY
+	VOOXDELAY
+	VOOXDELAY
+	VOOXDELAY
+	VOOXDELAY
+	c.beqz a3, send_zero_bit
+ 9b8:	ce81                	beqz	a3,9d0 <send_zero_bit>
+	c.srli s0, 1 // Shift down into the next bit.
+ 9ba:	8005                	srli	s0,s0,0x1
+//send_one_bit:
+	//HANDLE_CRC (1 bit)
+	andi a3, a2, 1
+ 9bc:	00167693          	andi	a3,a2,1
+	c.addi a3, -1
+ 9c0:	16fd                	addi	a3,a3,-1
+	and a3, a3, t0
+ 9c2:	0056f6b3          	and	a3,a3,t0
+	c.srli a2, 1
+ 9c6:	8205                	srli	a2,a2,0x1
+	c.xor a2, a3
+ 9c8:	8e35                	xor	a2,a2,a3
+
+	c.addi a4, -1
+ 9ca:	177d                	addi	a4,a4,-1
+	VOOXDELAY
+	c.beqz a4, insert_stuffed_bit
+ 9cc:	cf25                	beqz	a4,a44 <insert_stuffed_bit>
+	c.j cont_after_jump
+ 9ce:	a829                	j	9e8 <cont_after_jump>
+
+000009d0 <send_zero_bit>:
+//Send 0 bit. (Flip)
+.balign 4
+send_zero_bit:
+	c.srli s0, 1 // Shift down into the next bit.
+ 9d0:	8005                	srli	s0,s0,0x1
+	// a3 is temp
+	// t0 is polynomial.
+
+	// XXX WARNING: this was by https://github.com/cnlohr/rv003usb/issues/7 
+	// TODO Check me!
+	slli a3,a2,31 // Put a3s LSB into a0s MSB
+ 9d2:	01f61693          	slli	a3,a2,0x1f
+	c.srai a3,31    // Copy MSB into all other bits
+ 9d6:	86fd                	srai	a3,a3,0x1f
+
+	// Flip s1 (our bshr setting) by xoring it.
+	// 10.....01
+	// 11.....11 (xor with)
+	// 01.....10
+	xor s1, s1, t1
+ 9d8:	0064c4b3          	xor	s1,s1,t1
+	sw s1, BSHR_OFFSET(a5)
+ 9dc:	cb84                	sw	s1,16(a5)
+
+	c.li a4, 6 // reset bit stuffing.
+ 9de:	4719                	li	a4,6
+
+	// XXX XXX CRC down here to make bit stuffing timings line up.
+	c.srli a2,1
+ 9e0:	8205                	srli	a2,a2,0x1
+	and a3,a3,t0
+ 9e2:	0056f6b3          	and	a3,a3,t0
+	c.xor  a2,a3 
+ 9e6:	8e35                	xor	a2,a2,a3
+
+000009e8 <cont_after_jump>:
+
+.balign 4
+cont_after_jump:
+send_end_bit_complete:
+	VOOXDELAY
+	c.beqz a1, done_sending_data
+ 9e8:	c981                	beqz	a1,9f8 <done_sending_data>
+	andi a3, a1, 7
+ 9ea:	0075f693          	andi	a3,a1,7
+	c.addi a1, -1
+ 9ee:	15fd                	addi	a1,a1,-1
+	VOOXDELAY
+	c.beqz a3, load_next_byte
+ 9f0:	d2e1                	beqz	a3,9b0 <load_next_byte>
+	// Wait an extra few cycles.
+	c.j 1f; 1:
+ 9f2:	a009                	j	9f4 <cont_after_jump+0xc>
+	c.j send_inner_loop
+ 9f4:	b7c1                	j	9b4 <send_inner_loop>
+ 9f6:	0001                	nop
+
+000009f8 <done_sending_data>:
+
+.balign 4
+done_sending_data:
+	// BUT WAIT!! MAYBE WE NEED TO CRC!
+	VOOXDELAY
+	beqz t0, no_really_done_sending_data
+ 9f8:	00028a63          	beqz	t0,a0c <no_really_done_sending_data>
+	srli t0, t0, 8 // reset poly - we don't want it anymore.
+ 9fc:	0082d293          	srli	t0,t0,0x8
+	li a1, 7 // Load 8 more bits out
+ a00:	459d                	li	a1,7
+	VOOXDELAY
+	beqz t0, send_inner_loop  //Second CRC byte
+ a02:	fa0289e3          	beqz	t0,9b4 <send_inner_loop>
+	// First CRC byte
+	not s0, a2 // get read to send out the CRC.
+ a06:	fff64413          	not	s0,a2
+	c.j send_inner_loop
+ a0a:	b76d                	j	9b4 <send_inner_loop>
+
+00000a0c <no_really_done_sending_data>:
+.balign 4
+no_really_done_sending_data:
+
+//	c.bnez a2, poly_function  TODO: Uncomment me!
+
+	nx6p3delay( 2, a3 );
+ a0c:	468d                	li	a3,3
+ a0e:	16fd                	addi	a3,a3,-1
+ a10:	fefd                	bnez	a3,a0e <no_really_done_sending_data+0x2>
+
+	// Need to perform an SE0.
+	li s1, (1<<(USB_PIN_DM+16)) | (1<<(USB_PIN_DP+16))
+ a12:	001804b7          	lui	s1,0x180
+	c.sw s1, BSHR_OFFSET(a5)
+ a16:	cb84                	sw	s1,16(a5)
+
+	nx6p3delay( 7, a3 );
+ a18:	46a1                	li	a3,8
+ a1a:	16fd                	addi	a3,a3,-1
+ a1c:	fefd                	bnez	a3,a1a <no_really_done_sending_data+0xe>
+
+	li s1, (1<<(USB_PIN_DM)) | (1<<(USB_PIN_DP+16))
+ a1e:	000804b7          	lui	s1,0x80
+ a22:	04c1                	addi	s1,s1,16 # 80010 <rv003usb.c.46a51938+0x7d131>
+	c.sw s1, BSHR_OFFSET(a5)
+ a24:	cb84                	sw	s1,16(a5)
+
+	lw s1, CFGLR_OFFSET(a5)
+ a26:	4384                	lw	s1,0(a5)
+	// Convert D+/D- into inputs.
+	li a3, ~((0b11<<(USB_PIN_DP*4)) | (0b11<<(USB_PIN_DM*4)))
+ a28:	fffcd6b7          	lui	a3,0xfffcd
+ a2c:	16fd                	addi	a3,a3,-1 # fffccfff <_eusrstack+0xdffcc7ff>
+	and s1, a3, s1
+ a2e:	8cf5                	and	s1,s1,a3
+	// 01: Floating input mode.
+	li a3, ((0b01<<(USB_PIN_DP*4+2)) | (0b01<<(USB_PIN_DM*4+2)))
+ a30:	000446b7          	lui	a3,0x44
+	or s1, a3, s1
+ a34:	8cd5                	or	s1,s1,a3
+	sw s1, CFGLR_OFFSET(a5)
+ a36:	c384                	sw	s1,0(a5)
+
+	lw s0, 0(sp)
+ a38:	4402                	lw	s0,0(sp)
+	lw s1, 4(sp)
+ a3a:	4492                	lw	s1,4(sp)
+	RESTORE_DEBUG_MARKER( 8 )
+ a3c:	4222                	lw	tp,8(sp)
+	addi sp,sp,16
+ a3e:	0141                	addi	sp,sp,16
+	ret
+ a40:	8082                	ret
+ a42:	0001                	nop
+
+00000a44 <insert_stuffed_bit>:
+
+.balign 4
+// TODO: This seems to be either 222 or 226 (not 224) in cases.
+// It's off by 2 clock cycles.  Probably OK, but, hmm.
+insert_stuffed_bit:
+	nx6p3delay(3, a3)
+ a44:	4691                	li	a3,4
+ a46:	16fd                	addi	a3,a3,-1 # 43fff <rv003usb.c.46a51938+0x41120>
+ a48:	fefd                	bnez	a3,a46 <insert_stuffed_bit+0x2>
+	xor s1, s1, t1
+ a4a:	0064c4b3          	xor	s1,s1,t1
+	c.li a4, 6 // reset bit stuffing.
+ a4e:	4719                	li	a4,6
+	c.nop
+ a50:	0001                	nop
+	c.nop
+ a52:	0001                	nop
+	sw s1, BSHR_OFFSET(a5)
+ a54:	cb84                	sw	s1,16(a5)
+	c.j send_end_bit_complete
+ a56:	bf49                	j	9e8 <cont_after_jump>
+
+00000a58 <always0>:
+ a58:	00000000          	.word	0x00000000
+
+00000a5c <string3>:
+ a5c:	00300308 00300030 00000000              ..0.0.0.....
+
+00000a68 <string2>:
+ a68:	0052033a 00300056 00330030 00530055     :.R.V.0.0.3.U.S.
+ a78:	00200042 00780045 006d0061 006c0070     B. .E.x.a.m.p.l.
+ a88:	00200065 0049004d 00490044 00440020     e. .M.I.D.I. .D.
+ a98:	00760065 00630069 00000065              e.v.i.c.e...
+
+00000aa4 <string1>:
+ aa4:	0043030e 004c004e 0068006f 00000072     ..C.N.L.o.h.r...
+
+00000ab4 <string0>:
+ ab4:	04090304                                ....
+
+00000ab8 <config_descriptor>:
+ ab8:	00650209 80000102 00040964 01010000     ..e.....d.......
+ ac8:	24090000 09010001 09010100 02000104     ...$............
+ ad8:	00000301 00012407 06004101 01010224     .....$...A..$...
+ ae8:	02240600 09000202 03010324 00010201     ..$.....$.......
+ af8:	02032409 01010104 01050900 01000803     .$..............
+ b08:	25050000 09010101 08038105 00000100     ...%............
+ b18:	01012505 00000003                       .%......
+
+00000b20 <device_descriptor>:
+ b20:	01100112 08000000 e0031209 02010002     ................
+ b30:	00000103                                ....
+
+00000b34 <descriptor_list>:
+ b34:	00000100 00000b20 00000012 00000200     .... ...........
+ b44:	00000ab8 00000065 00000300 00000ab4     ....e...........
+ b54:	00000004 04090301 00000aa4 0000000e     ................
+ b64:	04090302 00000a68 0000003a 04090303     ....h...:.......
+ b74:	00000a5c 00000008                       \.......
+
+00000b7c <noteLookup>:
+ b7c:	f1a0ffff d744e411 bfc8cb2f aadbb504     ......D./.......
+ b8c:	9837a144 879c8fac 78d07fff 6ba27208     D.7........x.r.k
+ b9c:	5fe46597 556e5a82 4c1c50a2 43ce47d6     .e._.ZnU.P.L.G.C
+ bac:	3c684000 35d13904 2ff232cc 2ab72d41     .@h<.9.5.2./A-.*
+ bbc:	260e2851 21e723eb 1e342000 1ae81c82     Q(.&.#.!. 4.....
+ bcc:	17f91966 155b16a0 13071429 10f311f6     f.....[.).......
+ bdc:	0f1a1000 0d740e41 0bfc0cb3 0aae0b50     ....A.t.....P...
+ bec:	09830a14 087a08fb 078d0800 06ba0721     ......z.....!...
+ bfc:	05fe0659 055705a8 04c2050a 043d047d     Y.....W.....}.=.
+ c0c:	03c70400 035d0390 02ff032d 02ab02d4     ......].-.......
+ c1c:	02610285 021e023f 01e30200 01af01c8     ..a.?...........
+ c2c:	01800196 0156016a 01300143 010f011f     ....j.V.C.0.....
+ c3c:	00f20100 00d700e4 00c000cb 00ab00b5     ................
+ c4c:	009800a1 00880090 00790080 006c0072     ..........y.r.l.
+ c5c:	00600066 0055005b 004c0051 00440048     f.`.[.U.Q.L.H.D.
+ c6c:	003c0040 00360039 00300033 002b002d     @.<.9.6.3.0.-.+.

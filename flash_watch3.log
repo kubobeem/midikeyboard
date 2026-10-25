@@ -1,0 +1,34 @@
+=== flash_watch3 start ===
+21:58:38.491 target: D:\code\midi-keyboard\rv003usb\testing\demo_diag\demo_diag.bin
+21:58:39.043 present(baseline)=E003   waiting up to 1800 s
+21:59:39.329 hb present=E003
+22:00:39.797 hb present=E003
+22:01:39.938 hb present=E003
+22:02:40.061 hb present=E003
+22:03:40.180 hb present=E003
+22:04:40.553 hb present=E003
+22:05:40.920 hb present=E003
+22:06:41.027 hb present=E003
+22:07:41.035 hb present=E003
+22:08:41.140 hb present=E003
+22:09:41.385 hb present=E003
+22:10:41.433 hb present=E003
+22:11:41.549 hb present=E003
+22:12:41.877 hb present=E003
+22:13:41.983 hb present=E003
+22:14:42.288 hb present=E003
+22:15:42.618 hb present=E003
+22:16:42.895 hb present=E003
+22:17:43.100 hb present=E003
+22:18:43.525 hb present=E003
+22:19:43.916 hb present=E003
+22:20:44.153 hb present=E003
+22:21:44.248 hb present=E003
+22:22:44.404 hb present=E003
+22:23:44.543 hb present=E003
+22:24:44.644 hb present=E003
+22:25:44.940 hb present=E003
+22:26:45.358 hb present=E003
+22:27:45.694 hb present=E003
+22:28:39.429 TIMEOUT: no non-E003 1209 device appeared
+22:28:39.431 SUMMARY done=0

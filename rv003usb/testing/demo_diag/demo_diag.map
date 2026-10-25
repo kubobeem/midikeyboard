@@ -1,0 +1,520 @@
+Archive member included to satisfy reference by file (symbol)
+
+../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+                              C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o (__udivsi3)
+
+Allocating common symbols
+Common symbol       size              file
+
+eventtail           0x1               C:\Users\tanak\AppData\Local\Temp\cch5AJvY.o (symbol from plugin)
+events              0x200             C:\Users\tanak\AppData\Local\Temp\cch5AJvY.o (symbol from plugin)
+rv003usb_internal_data
+                    0x7c              C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+midi_in             0x9               C:\Users\tanak\AppData\Local\Temp\ccRmwJgr.o (symbol from plugin)
+eventhead           0x1               C:\Users\tanak\AppData\Local\Temp\cch5AJvY.o (symbol from plugin)
+
+Discarded input sections
+
+ .comment       0x0000000000000000       0x9c C:\Users\tanak\AppData\Local\Temp\cc7uw13qdebugobj
+ .text          0x0000000000000000        0x0 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .data          0x0000000000000000        0x0 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .bss           0x0000000000000000        0x0 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.mini_itoa.part.1
+                0x0000000000000000       0xd0 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text._puts    0x0000000000000000       0x40 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.mini_pad
+                0x0000000000000000       0x84 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.__puts_uart
+                0x0000000000000000       0x20 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.memchr   0x0000000000000000       0x1c C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.memcmp   0x0000000000000000       0x26 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.twoway_strstr
+                0x0000000000000000      0x236 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.memmove  0x0000000000000000       0x6a C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.strchr   0x0000000000000000       0x16 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.strstr   0x0000000000000000      0x112 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.strncmp  0x0000000000000000       0x2e C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.strcmp   0x0000000000000000       0x1a C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.strncpy  0x0000000000000000       0x1c C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.strcpy   0x0000000000000000       0x14 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.memset   0x0000000000000000       0x12 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.strlen   0x0000000000000000       0x12 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.mini_vpprintf
+                0x0000000000000000      0x1b8 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.mini_vsnprintf
+                0x0000000000000000       0x3a C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.puts     0x0000000000000000       0x40 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.strrchr  0x0000000000000000       0x3a C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.sprintf  0x0000000000000000       0x28 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.snprintf
+                0x0000000000000000       0x1c C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.vprintf  0x0000000000000000       0x16 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.printf   0x0000000000000000       0x30 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .data.ADCPrescTable.lto_priv.5
+                0x0000000000000000       0x14 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .data.ADCPrescTable.lto_priv.6
+                0x0000000000000000       0x14 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .data.ADCPrescTable.lto_priv.7
+                0x0000000000000000       0x14 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .data.APBAHBPrescTable.lto_priv.10
+                0x0000000000000000       0x10 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .data.APBAHBPrescTable.lto_priv.8
+                0x0000000000000000       0x10 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .data.APBAHBPrescTable.lto_priv.9
+                0x0000000000000000       0x10 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .rodata.puts.str1.4
+                0x0000000000000000        0x2 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.eventtail
+                0x0000000000000000        0x1 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .comment       0x0000000000000000       0x34 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text          0x0000000000000000        0x0 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+ .data          0x0000000000000000        0x0 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+ .bss           0x0000000000000000        0x0 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+ .text          0x0000000000000000       0x80 ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+ .data          0x0000000000000000        0x0 ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+ .bss           0x0000000000000000        0x0 ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+ .debug_line    0x0000000000000000      0x153 ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+ .debug_line_str
+                0x0000000000000000       0x92 ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+ .debug_info    0x0000000000000000       0x5d ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+ .debug_abbrev  0x0000000000000000       0x28 ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+ .debug_aranges
+                0x0000000000000000       0x20 ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+ .debug_str     0x0000000000000000       0xd9 ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+ .riscv.attributes
+                0x0000000000000000       0x1f ../../ch32fun/ch32fun/../misc\libgcc.a(div.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000004000 xr
+RAM              0x0000000020000000 0x0000000000000800 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\tanak\AppData\Local\Temp\cc7uw13qdebugobj
+LOAD C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+LOAD C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+LOAD ../../ch32fun/ch32fun/../misc\libgcc.a
+LOAD ../../ch32fun/ch32fun/../misc\libgcc.a
+
+.init           0x0000000000000000       0xa0
+                0x0000000000000000                _sinit = .
+                0x0000000000000000                . = ALIGN (0x4)
+ *(SORT_NONE(.init))
+ .init          0x0000000000000000       0x9e C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                0x0000000000000000                InterruptVector
+                0x00000000000000a0                . = ALIGN (0x4)
+ *fill*         0x000000000000009e        0x2 
+                0x00000000000000a0                _einit = .
+
+.text           0x00000000000000a0      0xd90
+                0x00000000000000a0                . = ALIGN (0x4)
+ *(.text)
+ *(.text.*)
+ .text.reboot_to_bootloader
+                0x00000000000000a0       0x3a C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.midi_receive
+                0x00000000000000da       0x40 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .text.usb_pid_handle_data
+                0x000000000000011a      0x17e C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                0x000000000000011a                usb_pid_handle_data
+ .text.usb_pid_handle_in
+                0x0000000000000298       0xfa C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                0x0000000000000298                usb_pid_handle_in
+ .text.SystemInit
+                0x0000000000000392       0x48 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                0x0000000000000392                SystemInit
+ .text.vector_handler
+                0x00000000000003da       0x10 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                0x00000000000003da                OPCM_IRQHandler
+                0x00000000000003da                EXTI2_IRQHandler
+                0x00000000000003da                TIM8_TRG_COM_IRQHandler
+                0x00000000000003da                TIM8_CC_IRQHandler
+                0x00000000000003da                USART_WKUP_IRQHandler
+                0x00000000000003da                UART8_IRQHandler
+                0x00000000000003da                SPI4_IRQHandler
+                0x00000000000003da                NFC_IRQHandler
+                0x00000000000003da                DFSDM0_IRQHandler
+                0x00000000000003da                TIM1_CC_IRQHandler
+                0x00000000000003da                HardFault_Handler
+                0x00000000000003da                TIM10_IRQHandler
+                0x00000000000003da                GPIOB_IRQHandler
+                0x00000000000003da                IPC_CH2_Handler
+                0x00000000000003da                USBPD_IRQHandler
+                0x00000000000003da                TIM6_IRQHandler
+                0x00000000000003da                GPIOA_IRQHandler
+                0x00000000000003da                SysTick_Handler
+                0x00000000000003da                CAN3_RX1_IRQHandler
+                0x00000000000003da                I3C_ER_IRQHandler
+                0x00000000000003da                PVD_IRQHandler
+                0x00000000000003da                SDIO_IRQHandler
+                0x00000000000003da                TIM9_BRK_IRQHandler
+                0x00000000000003da                USBWakeUp_IRQHandler
+                0x00000000000003da                DMA2_Channel8_IRQHandler
+                0x00000000000003da                CAN2_RX1_IRQHandler
+                0x00000000000003da                EXTI3_IRQHandler
+                0x00000000000003da                HSEM_Handler
+                0x00000000000003da                UART1_IRQHandler
+                0x00000000000003da                USBHS_IRQHandler
+                0x00000000000003da                LPTIM2_IRQHandler
+                0x00000000000003da                DMA2_Channel9_IRQHandler
+                0x00000000000003da                TIM10_CC_IRQHandler
+                0x00000000000003da                EXTI25_16_IRQHandler
+                0x00000000000003da                I2C3_ER_IRQHandler
+                0x00000000000003da                USBFS_IRQHandler
+                0x00000000000003da                UART0_IRQHandler
+                0x00000000000003da                USART8_IRQHandler
+                0x00000000000003da                EXTI0_IRQHandler
+                0x00000000000003da                I2C2_EV_IRQHandler
+                0x00000000000003da                TIM10_TRG_COM_IRQHandler
+                0x00000000000003da                LPTIM_IRQHandler
+                0x00000000000003da                CAN1_RX0_IRQHandler
+                0x00000000000003da                CAN3_SCE_IRQHandler
+                0x00000000000003da                CAN2_SCE_IRQHandler
+                0x00000000000003da                ADC1_2_IRQHandler
+                0x00000000000003da                BB_IRQHandler
+                0x00000000000003da                Break_Point_Handler
+                0x00000000000003da                IPC_CH0_Handler
+                0x00000000000003da                TIM2_CC_IRQHandler
+                0x00000000000003da                SPI1_IRQHandler
+                0x00000000000003da                USART5_IRQHandler
+                0x00000000000003da                TAMPER_IRQHandler
+                0x00000000000003da                TMR0_IRQHandler
+                0x00000000000003da                AWU_IRQHandler
+                0x00000000000003da                CAN2_RX0_IRQHandler
+                0x00000000000003da                OSCWakeUp_IRQHandler
+                0x00000000000003da                TIM8_UP_IRQHandler
+                0x00000000000003da                Ecall_M_Mode_Handler
+                0x00000000000003da                ECDC_IRQHandler
+                0x00000000000003da                SDMMC_IRQHandler
+                0x00000000000003da                USART7_IRQHandler
+                0x00000000000003da                DMA2_Channel2_IRQHandler
+                0x00000000000003da                DMA1_Channel4_IRQHandler
+                0x00000000000003da                ADC1_IRQHandler
+                0x00000000000003da                TIM2_BRK_IRQHandler
+                0x00000000000003da                USART6_IRQHandler
+                0x00000000000003da                CAN3_RX0_IRQHandler
+                0x00000000000003da                HSADC_IRQHandler
+                0x00000000000003da                TIM9_UP_IRQHandler
+                0x00000000000003da                USART3_IRQHandler
+                0x00000000000003da                RTC_IRQHandler
+                0x00000000000003da                DMA1_Channel7_IRQHandler
+                0x00000000000003da                LED_IRQHandler
+                0x00000000000003da                CAN1_RX1_IRQHandler
+                0x00000000000003da                DVP_IRQHandler
+                0x00000000000003da                UART5_IRQHandler
+                0x00000000000003da                USBSS_IRQHandler
+                0x00000000000003da                SWPMI_IRQHandler
+                0x00000000000003da                USBPDWakeUp_IRQHandler
+                0x00000000000003da                EXTI15_8_IRQHandler
+                0x00000000000003da                TIM4_IRQHandler
+                0x00000000000003da                DMA2_Channel1_IRQHandler
+                0x00000000000003da                SWPMI_WKUP_IRQHandler
+                0x00000000000003da                USBPD_WKUP_IRQHandler
+                0x00000000000003da                I2C1_EV_IRQHandler
+                0x00000000000003da                USBSSWakeup_IRQHandler
+                0x00000000000003da                UART2_IRQHandler
+                0x00000000000003da                USART4_IRQHandler
+                0x00000000000003da                PWMX_IRQHandler
+                0x00000000000003da                DMA1_Channel6_IRQHandler
+                0x00000000000003da                UART4_IRQHandler
+                0x00000000000003da                DMA2_Channel4_IRQHandler
+                0x00000000000003da                TIM3_IRQHandler
+                0x00000000000003da                RCC_IRQHandler
+                0x00000000000003da                TIM1_TRG_COM_IRQHandler
+                0x00000000000003da                DMA1_Channel1_IRQHandler
+                0x00000000000003da                DMA2_Channel7_IRQHandler
+                0x00000000000003da                QSPI1_IRQHandler
+                0x00000000000003da                EXTI15_10_IRQHandler
+                0x00000000000003da                ADC_IRQHandler
+                0x00000000000003da                IPC_CH3_Handler
+                0x00000000000003da                DMA1_Channel8_IRQHandler
+                0x00000000000003da                I3C_EV_IRQHandler
+                0x00000000000003da                TMR2_IRQHandler
+                0x00000000000003da                I3C_WKUP_IRQHandler
+                0x00000000000003da                DefaultIRQHandler
+                0x00000000000003da                TIM12_IRQHandler
+                0x00000000000003da                TIM7_IRQHandler
+                0x00000000000003da                CAN2_TX_IRQHandler
+                0x00000000000003da                TIM5_IRQHandler
+                0x00000000000003da                USBSS_LINK_IRQHandler
+                0x00000000000003da                I2C3_EV_IRQHandler
+                0x00000000000003da                USB_IRQHandler
+                0x00000000000003da                EXTI9_5_IRQHandler
+                0x00000000000003da                PIOC_IRQHandler
+                0x00000000000003da                TIM9_IRQHandler
+                0x00000000000003da                LTDC_IRQHandler
+                0x00000000000003da                SAI_IRQHandler
+                0x00000000000003da                SPI2_IRQHandler
+                0x00000000000003da                OSC32KCal_IRQHandler
+                0x00000000000003da                IPC_CH1_Handler
+                0x00000000000003da                I2C_IRQHandler
+                0x00000000000003da                LPTIM1_WKUP_IRQHandler
+                0x00000000000003da                TIM10_BRK_IRQHandler
+                0x00000000000003da                TIM9_CC_IRQHandler
+                0x00000000000003da                CAN1_TX_IRQHandler
+                0x00000000000003da                DMA2_Channel5_IRQHandler
+                0x00000000000003da                USB2_IRQHandler
+                0x00000000000003da                USBHSWakeUp_IRQHandler
+                0x00000000000003da                DMA1_Channel5_IRQHandler
+                0x00000000000003da                EXTI4_IRQHandler
+                0x00000000000003da                USB_LP_CAN1_RX0_IRQHandler
+                0x00000000000003da                QSPI2_IRQHandler
+                0x00000000000003da                RNG_IRQHandler
+                0x00000000000003da                USB_HP_CAN1_TX_IRQHandler
+                0x00000000000003da                LLE_IRQHandler
+                0x00000000000003da                CMPWakeUp_IRQHandler
+                0x00000000000003da                DMA1_Channel3_IRQHandler
+                0x00000000000003da                FSMC_IRQHandler
+                0x00000000000003da                ETH_IRQHandler
+                0x00000000000003da                TIM1_UP_IRQHandler
+                0x00000000000003da                LPTIMWakeUp_IRQHandler
+                0x00000000000003da                WWDG_IRQHandler
+                0x00000000000003da                USBHSWakeup_IRQHandler
+                0x00000000000003da                DMA2_Channel11_IRQHandler
+                0x00000000000003da                WDOG_BAT_IRQHandler
+                0x00000000000003da                Ecall_U_Mode_Handler
+                0x00000000000003da                I2C4_EV_IRQHandler
+                0x00000000000003da                CAN3_TX_IRQHandler
+                0x00000000000003da                TMR3_IRQHandler
+                0x00000000000003da                DMA2_Channel6_IRQHandler
+                0x00000000000003da                TIM2_IRQHandler
+                0x00000000000003da                SW_Handler
+                0x00000000000003da                TIM1_BRK_IRQHandler
+                0x00000000000003da                GPHA_IRQHandler
+                0x00000000000003da                OPA_IRQHandler
+                0x00000000000003da                DMA2_Channel10_IRQHandler
+                0x00000000000003da                EXTI1_IRQHandler
+                0x00000000000003da                SPI0_IRQHandler
+                0x00000000000003da                USB2_HOST_IRQHandler
+                0x00000000000003da                LPTIM2_WKUP_IRQHandler
+                0x00000000000003da                RTCAlarm_IRQHandler
+                0x00000000000003da                TIM11_IRQHandler
+                0x00000000000003da                TIM10_UP_IRQHandler
+                0x00000000000003da                TIM9_TRG_COM_IRQHandler
+                0x00000000000003da                UART7_IRQHandler
+                0x00000000000003da                USART2_IRQHandler
+                0x00000000000003da                UART6_IRQHandler
+                0x00000000000003da                UHSIF_IRQHandler
+                0x00000000000003da                ETHWakeUp_IRQHandler
+                0x00000000000003da                I2C2_ER_IRQHandler
+                0x00000000000003da                DMA1_Channel2_IRQHandler
+                0x00000000000003da                TIM8_BRK_IRQHandler
+                0x00000000000003da                TIM2_TRG_IRQHandler
+                0x00000000000003da                CAN1_SCE_IRQHandler
+                0x00000000000003da                FLASH_IRQHandler
+                0x00000000000003da                USBFSWakeUp_IRQHandler
+                0x00000000000003da                USART1_IRQHandler
+                0x00000000000003da                OTG_FS_IRQHandler
+                0x00000000000003da                SPI3_IRQHandler
+                0x00000000000003da                USBFS_WakeUp_IRQHandler
+                0x00000000000003da                UART3_IRQHandler
+                0x00000000000003da                I2C1_ER_IRQHandler
+                0x00000000000003da                FMC_IRQHandler
+                0x00000000000003da                USB2_DEVICE_IRQHandler
+                0x00000000000003da                LPTIM1_IRQHandler
+                0x00000000000003da                DFSDM1_IRQHandler
+                0x00000000000003da                TMR1_IRQHandler
+                0x00000000000003da                I2C4_ER_IRQHandler
+                0x00000000000003da                SERDES_IRQHandler
+                0x00000000000003da                DMA2_Channel3_IRQHandler
+                0x00000000000003dc                NMI_Handler
+                0x00000000000003dc                NMI_RCC_CSS_IRQHandler
+ .text.memcpy   0x00000000000003ea       0x1c C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                0x00000000000003ea                memcpy
+ .text.startup.main
+                0x0000000000000406      0x472 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                0x0000000000000406                main
+ .text.handle_reset
+                0x0000000000000878       0x76 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                0x0000000000000878                handle_reset
+ *fill*         0x00000000000008ee        0x2 
+ .text.vector_handler
+                0x00000000000008f0      0x410 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+                0x00000000000008f0                EXTI7_0_IRQHandler
+                0x0000000000000bac                usb_send_empty
+                0x0000000000000bba                usb_send_data
+                0x0000000000000cfc                always0
+ *(.rodata)
+ .rodata        0x0000000000000d00       0x5c C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ *(.rodata*)
+ .rodata.config_descriptor
+                0x0000000000000d5c       0x65 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ *fill*         0x0000000000000dc1        0x3 
+ .rodata.descriptor_list
+                0x0000000000000dc4       0x48 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .rodata.device_descriptor
+                0x0000000000000e0c       0x12 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ *fill*         0x0000000000000e1e        0x2 
+ .rodata.keyOffset
+                0x0000000000000e20       0x10 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ *(.gnu.linkonce.t.*)
+                0x0000000000000e30                . = ALIGN (0x4)
+
+.fini           0x0000000000000e30        0x0
+ *(SORT_NONE(.fini))
+                0x0000000000000e30                . = ALIGN (0x4)
+                [!provide]                        PROVIDE (_etext = .)
+                [!provide]                        PROVIDE (_eitcm = .)
+
+.preinit_array  0x0000000000000e30        0x0
+                [!provide]                        PROVIDE (__preinit_array_start = .)
+ *(.preinit_array)
+                [!provide]                        PROVIDE (__preinit_array_end = .)
+
+.init_array     0x0000000000000e30        0x0
+                [!provide]                        PROVIDE (__init_array_start = .)
+ *(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*))
+ *(.init_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .ctors)
+                [!provide]                        PROVIDE (__init_array_end = .)
+
+.fini_array     0x0000000000000e30        0x0
+                [!provide]                        PROVIDE (__fini_array_start = .)
+ *(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*))
+ *(.fini_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .dtors)
+                [!provide]                        PROVIDE (__fini_array_end = .)
+
+.ctors
+ *crtbegin.o(.ctors)
+ *crtbegin?.o(.ctors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors)
+ *(SORT_BY_NAME(.ctors.*))
+ *(.ctors)
+
+.dtors
+ *crtbegin.o(.dtors)
+ *crtbegin?.o(.dtors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
+ *(SORT_BY_NAME(.dtors.*))
+ *(.dtors)
+
+.dalign         0x0000000020000000        0x0 load address 0x0000000000000e30
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                PROVIDE (_data_vma = .)
+
+.dlalign        0x0000000000000e30        0x0
+                0x0000000000000e30                . = ALIGN (0x4)
+                0x0000000000000e30                PROVIDE (_data_lma = .)
+
+.data           0x0000000020000000        0x8 load address 0x0000000000000e30
+                0x0000000020000000                . = ALIGN (0x4)
+                0x00000000200003fc                __global_pointer$ = (. + 0x3fc)
+ *(.gnu.linkonce.r.*)
+ *(.data .data.*)
+ *(.gnu.linkonce.d.*)
+                0x0000000020000000                . = ALIGN (0x8)
+ *(.sdata .sdata.*)
+ *(.sdata2*)
+ .sdata2.colPins
+                0x0000000020000000        0x4 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sdata2.rowPins
+                0x0000000020000004        0x4 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ *(.gnu.linkonce.s.*)
+                0x0000000020000008                . = ALIGN (0x8)
+ *(.srodata.cst16)
+ *(.srodata.cst8)
+ *(.srodata.cst4)
+ *(.srodata.cst2)
+ *(.srodata .srodata.*)
+                0x0000000020000008                . = ALIGN (0x4)
+                0x0000000020000008                PROVIDE (_edata = .)
+
+.rela.dyn       0x0000000020000008        0x0 load address 0x0000000000000e38
+ .rela.text.vector_handler
+                0x0000000020000008        0x0 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+ .rela.text.startup.main
+                0x0000000020000008        0x0 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+ .rela.text.handle_reset
+                0x0000000020000008        0x0 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+
+.bss            0x0000000020000008      0x2a0 load address 0x0000000000000e38
+                0x0000000020000008                . = ALIGN (0x4)
+                0x0000000020000008                PROVIDE (_sbss = .)
+ *(.sbss*)
+ .sbss.btnPrev  0x0000000020000008        0x1 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.btnState
+                0x0000000020000009        0x1 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.diagColsLow
+                0x000000002000000a        0x1 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.eventhead
+                0x000000002000000b        0x1 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.inReqCount
+                0x000000002000000c        0x2 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.inSendCount
+                0x000000002000000e        0x2 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.keyState
+                0x0000000020000010        0x2 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.ledTicks
+                0x0000000020000012        0x1 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.octave   0x0000000020000013        0x1 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.pingCnt  0x0000000020000014        0x2 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.pingOn   0x0000000020000016        0x1 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ *fill*         0x0000000020000017        0x1 
+ .sbss.rawPrev  0x0000000020000018        0x4 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .sbss.rebootReq
+                0x000000002000001c        0x1 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ *(.gnu.linkonce.sb.*)
+ *(.bss*)
+ *fill*         0x000000002000001d        0x3 
+ .bss.events    0x0000000020000020      0x200 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .bss.midi_in   0x0000000020000220        0x9 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ *(.gnu.linkonce.b.*)
+ *(COMMON*)
+ *fill*         0x0000000020000229        0x3 
+ COMMON         0x000000002000022c       0x7c C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                0x000000002000022c                rv003usb_internal_data
+                0x00000000200002a8                . = ALIGN (0x4)
+                0x00000000200002a8                PROVIDE (_ebss = .)
+                [!provide]                        PROVIDE (_end = _ebss)
+                [!provide]                        PROVIDE (end = .)
+                0x0000000020000800                PROVIDE (_eusrstack = (ORIGIN (RAM) + LENGTH (RAM)))
+
+/DISCARD/
+ *(.note .note.*)
+ *(.eh_frame .eh_frame.*)
+ *(.comment .comment.*)
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+ *(.ARM.exidx*)
+OUTPUT(demo_diag.elf elf32-littleriscv)
+
+.debug_info     0x0000000000000000     0x5770
+ .debug_info    0x0000000000000000     0x41eb C:\Users\tanak\AppData\Local\Temp\cc7uw13qdebugobj
+                0x0000000000000000                ch32fun.c.ebdd0ce0
+                0x0000000000001859                demo_diag.c.e169d990
+                0x0000000000002bca                rv003usb.c.3f7f0696
+ .debug_info    0x00000000000041eb     0x155f C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .debug_info    0x000000000000574a       0x26 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+
+.debug_abbrev   0x0000000000000000      0xb02
+ .debug_abbrev  0x0000000000000000      0x8c4 C:\Users\tanak\AppData\Local\Temp\cc7uw13qdebugobj
+ .debug_abbrev  0x00000000000008c4      0x22a C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .debug_abbrev  0x0000000000000aee       0x14 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+
+.debug_line     0x0000000000000000     0x3ab6
+ .debug_line    0x0000000000000000      0x730 C:\Users\tanak\AppData\Local\Temp\cc7uw13qdebugobj
+ .debug_line    0x0000000000000730     0x2b6d C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .debug_line    0x000000000000329d      0x819 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+
+.debug_str      0x0000000000000000     0x177b
+ .debug_str     0x0000000000000000     0x15fb C:\Users\tanak\AppData\Local\Temp\cc7uw13qdebugobj
+                                       0x2816 (size before relaxing)
+ .debug_str     0x00000000000015fb      0x129 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+                                        0x168 (size before relaxing)
+ .debug_str     0x0000000000001724       0x57 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+
+.debug_loc      0x0000000000000000     0x2811
+ .debug_loc     0x0000000000000000     0x2811 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+
+.debug_aranges  0x0000000000000000      0x150
+ .debug_aranges
+                0x0000000000000000      0x130 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+ .debug_aranges
+                0x0000000000000130       0x20 C:\Users\tanak\AppData\Local\Temp\ccwdXci8.o
+
+.debug_ranges   0x0000000000000000      0x488
+ .debug_ranges  0x0000000000000000      0x488 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o
+
+.debug_frame    0x0000000000000000      0x378
+ .debug_frame   0x0000000000000000      0x378 C:\Users\tanak\AppData\Local\Temp\ccfmtTkd.ltrans0.ltrans.o

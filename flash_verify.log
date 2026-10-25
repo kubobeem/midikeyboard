@@ -1,0 +1,26 @@
+=== flash_verify start ===
+13:37:49.825 target: D:\code\midi-keyboard\rv003usb\testing\_sb5\demo_midi_13key.bin (3136 bytes)
+13:38:52.207 info| Halting Boot Countdown
+13:38:52.210 info| Interface Setup
+13:38:52.212 info| USER/RDPR  : 08f7/5aa5
+13:38:52.213 info| DATA1/DATA0: 00ff/00ff
+13:38:52.215 info| WRPR1/WRPR0: 00ff/00ff
+13:38:52.216 info| WRPR3/WRPR2: 00ff/00ff
+13:38:52.220 info| Flash Size: 16 kB
+13:38:52.222 info| R32_ESIG_UNIID1: 899babcd
+13:38:52.223 info| R32_ESIG_UNIID2: f170bc08
+13:38:52.225 info| R32_ESIG_UNIID3: ffffffff
+13:38:52.229 bootloader connected
+13:39:18.994 wr| Halting Boot Countdown
+13:39:18.996 wr| Interface Setup
+13:39:18.998 wr| Image written.
+13:39:19.000 write exit=0
+13:39:22.663 rd| Halting Boot Countdown
+13:39:22.664 rd| Interface Setup
+13:39:22.667 rd| Read 3136 bytes
+13:39:22.669 read exit=0
+13:39:22.690 VERIFY OK: 3136 bytes identical
+13:39:22.888 boot| Halting Boot Countdown
+13:39:22.889 boot| Interface Setup
+13:39:22.891 boot| Booting
+13:39:22.895 SUMMARY flashed=1 verified=1

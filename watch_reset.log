@@ -1,0 +1,8 @@
+=== watch_reset start ===
+17:54:00.072 watching 1209:* transitions for 180 s
+17:54:01.026 t0=B803
+17:56:40.409 present=[]
+17:56:43.254 present=[E003]
+17:56:45.085 present=[]
+17:56:54.536 present=[E003]
+17:57:01.053 SUMMARY end=[E003]

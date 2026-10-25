@@ -1,0 +1,5 @@
+=== flash_watch start ===
+21:32:58 target: D:\code\midi-keyboard\rv003usb\testing\demo_diag\demo_diag.bin
+21:32:58 B803 waiting (press RESET on the board), up to 600 s
+21:36:43 TIMEOUT: B803 never appeared
+21:36:43 SUMMARY B803=0

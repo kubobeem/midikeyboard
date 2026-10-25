@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>UIAPduino MIDI 簡易テスト</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 900px; }
+  select, button { padding: 4px 8px; margin: 2px; }
+  #log { border: 1px solid #999; height: 300px; overflow-y: auto; padding: 6px;
+         font-family: monospace; font-size: 14px; background: #111; color: #9f9; }
+  .row { margin: 6px 0; }
+  code { background: #eee; padding: 1px 4px; }
+</style>
+</head>
+<body>
+<h1>UIAPduino MIDI 簡易テスト</h1>
+<div class="row">
+  <button id="start">MIDI開始</button>
+  <span id="state"></span>
+</div>
+<div class="row">
+  <label>Input(鍵→PC):</label>
+  <select id="inputs"></select>
+  <label>Output(テスト送信→デバイス):</label>
+  <select id="outputs"></select>
+  <button id="refresh">更新</button>
+</div>
+<div class="row">
+  <button class="note" data-note="60">C4(60)送信→LED点灯する?</button>
+  <button class="note" data-note="72">C5(72)</button>
+  <button id="bootbtn" title="朝送信後、自動でB803待機モードへ">CC#20→ブートローダ復帰</button>
+  <span style="color:#888">Outputが本デバイスなら、押すと本体LEDが点滅するはず</span>
+</div>
+<pre id="log">— イベントログ —
+</pre>
+<script>
+const logEl = document.getElementById('log');
+let access = null, inDev = null, outDev = null;
+
+function log(t){ logEl.textContent += t + "\n"; logEl.scrollTop = logEl.scrollHeight; }
+
+document.getElementById('start').onclick = async () => {
+  try {
+    access = await navigator.requestMIDIAccess({ sysex: false });
+    access.onstatechange = refresh;   // replugで自動更新
+    refresh();
+    document.getElementById('state').textContent =
+      "Web MIDI OK: inputs=" + access.inputs.size + " outputs=" + access.outputs.size;
+  } catch(e) { document.getElementById('state').textContent = "失敗: " + e; }
+};
+
+function refresh() {
+  if (!access) return;
+  const ins = document.getElementById('inputs'), outs = document.getElementById('outputs');
+  ins.innerHTML = ''; outs.innerHTML = '';
+  for (const d of access.inputs.values()) {
+    const o = document.createElement('option'); o.value = d.id; o.textContent = d.name + " [" + d.manufacturer + "]";
+    ins.appendChild(o);
+  }
+  for (const d of access.outputs.values()) {
+    const o = document.createElement('option'); o.value = d.id; o.textContent = d.name + " [" + d.manufacturer + "]";
+    outs.appendChild(o);
+  }
+  if (ins.options.length) ins.selectedIndex = 0;
+  if (outs.options.length) outs.selectedIndex = 0;
+  for (const d of access.inputs.values()) {
+    d.onmidimessage = (m) => {
+      const b = Array.from(m.data).map(x => x.toString(16).padStart(2,'0')).join(' ');
+      const type = m.data[0] >> 4 === 9 ? "NoteOn" : (m.data[0] >> 4 === 8 ? "NoteOff" : "?");
+      log(new Date().toLocaleTimeString() + "  IN  " + type + "  " + b + "  (note=" + m.data[1] + ")");
+    };
+  }
+}
+document.getElementById('refresh').onclick = refresh;
+
+document.getElementById('bootbtn').onclick = () => {
+  if (!access) { log("先にMIDI開始を押してください"); return; }
+  const d = access.outputs.get(document.getElementById('outputs').value);
+  if (!d) { log("Outputが未選択"); return; }
+  d.send([0xB0, 20, 0x5A]);   // CC#20 value 0x5A → ファームがブートローダ復帰する
+  log("OUT→ " + d.name + " CC#20 v0x5A (デバイスは数秒内に待機モードへ)");
+};
+document.querySelectorAll('.note').forEach(b => {
+  b.onclick = () => {
+    if (!access) { log("先にMIDI開始を押してください"); return; }
+    outDev = access.outputs.get(document.getElementById('outputs').value);
+    if (!outDev) { log("Outputが未選択"); return; }
+    const n = +b.dataset.note;
+    outDev.send([0x90, n, 120]); setTimeout(() => outDev.send([0x80, n, 0]), 200);
+    log("OUT→ " + outDev.name + " note " + n);
+  };
+});
+</script>
+</body>
+</html>

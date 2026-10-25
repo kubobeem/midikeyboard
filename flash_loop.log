@@ -1,0 +1,8 @@
+=== flash_loop start ===
+18:31:12.716 target: D:\code\midi-keyboard\rv003usb\testing\demo_diag\demo_diag.bin
+18:31:12.724 loop up to 900 s, attempt every 400 ms
+18:31:22.908 hb attempts=150
+18:31:33.283 hb attempts=300
+18:31:43.674 hb attempts=450
+18:31:53.043 hb attempts=600
+18:32:03.124 hb attempts=750
