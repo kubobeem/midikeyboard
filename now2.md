@@ -97,3 +97,11 @@
 2. 12個の実装手順を教材化 → NPN/220Ω(代用可)到着待ち → はんだ1セッション
 3. 本番ファーム焼き → 13鍵テスト(SETTLE_US/keyOffset調整はwiring.md §7)
 4. PA1/PA2 probeのv10はPA1/PA2行接続後だけでよい
+
+## 2026-12-08 追記 — D:\code 消失からの復元(重要・バックアップ手順の教訓)
+- **事故**: D:\ が空にされ、`D:\code\midi-keyboard` も消えた。ごみ箱にmidi-keyboardは無し(完全削除)。
+- **復元**: GitHub private repo (`kubobeem/midikeyboard`) から clone。commit **763ab5f**(10/30状態)で完全復元、working tree clean。
+- **ハマり**: アクティブなghアカウントが `kubobeem2` だと "Repository not found"(404)。repoは **kubobeem 名義のprivate**。
+  - 復元コマンド: `gh auth switch -u kubobeem` → `git clone https://github.com/kubobeem/midikeyboard.git D:\code\midi-keyboard` → `gh auth switch -u kubobeem2`
+- **教訓**: このrepoは唯一のバックアップ。節目ごとに必ずpushする(knowhow.md §9)。
+- **復元後の物理状態**: 実機の配線・USB接続は10/30のまま(未確認)。**復帰時は必ず橋わたしで道系を再確認**してから先へ進む。
