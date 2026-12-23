@@ -4,7 +4,7 @@ A dirt-cheap optical USB-MIDI keyboard, built around a **¥310 (~US$2) uiaoduino
 
 > **Status: work in progress.** The USB / MIDI / GPIO path is proven on real hardware and a single optical key passed its bench test, but the full 13-key build is not finished yet. Details below — no vaporware claims.
 
-日本語の要約は[下の方](#日本語)にあります。
+日本語版は [README.ja.md](README.ja.md) にあります。
 
 ## What it is
 
@@ -96,14 +96,3 @@ In progress / blocked:
 | [`now.md`](now.md) | Earlier measured logs (until 2026-10-24) |
 | `rv003usb/` | USB stack + firmware (production and diagnostic) |
 | `_archive/` | Old diagnostic scripts and disassembly dumps. You don't need these. |
-
-## 日本語
-
-¥310（2ドル前後）の uiaoduino（CH32V003F4）と、LBR-123F 反射型フォトセンサ×13 で作る激安の光学式13鍵 USB-MIDI キーボード。開発途中。
-
-- 仕様: 1オクターブ / 全鍵同時 / ベロシティ固定127 / オクターブ±3 / ch1
-- 済み: USB・MIDI・GPIO読み取り経路は実証済み。センサ1個のベンチテストは合格（紙密着=ON / 離す=OFF）
-- 今: 合格直後にセンサ1個を焼損し、2個目の配線（PT側の接合）が未解決で中断中。まずブレッドボードで1鍵をもう一度合格させるのが次の一手
-- 本番ファームはビルド・書込検証済みだが、13鍵実機では未検証
-
-詳細は [`HANDOFF.md`](HANDOFF.md) から。配線は [`wiring.md`](wiring.md)、技術メモは [`knowhow.md`](knowhow.md)。
