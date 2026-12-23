@@ -60,6 +60,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\flash_verify.ps1 `
 
 Hold the PD7 button while plugging in USB to enter the bootloader, release after ~3 s, and let the script write and verify. Run only one copy of the script at a time. After flashing, replug without the button to start the app.
 
+## USB compatibility
+
+The CH32V003 has no USB hardware, so USB is done in software: [rv003usb](rv003usb/) bit-bangs a low-speed USB connection and the board enumerates as a standard USB-MIDI class device. No drivers and no extra interface box — the host's built-in USB-MIDI support is all it needs.
+
+- **Windows: proven.** USB enumeration, MIDI in/out and the GPIO readout path are all verified on real hardware (observation via WinMM, `midiin_test.exe`).
+- **macOS: not yet checked.** It's on the roadmap; until then, treat it as unverified.
+- **Known quirk — enumeration can get stuck.** Occasionally the device fails to enumerate and lingers in a bad state (the capture tool then sees `midiIn devices = 0`). Fix: replug **without** holding the button, or plug straight into a different USB port. Host apps grab the device that exists at launch, so after replugging, restart the app.
+- **Bootloader vs. normal use.** Holding the PD7 button while plugging in enters bootloader mode (for flashing, see above). For normal use, just plug in without the button.
+
 ## Current status
 
 Done and proven on hardware:
